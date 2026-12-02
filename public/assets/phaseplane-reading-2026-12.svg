@@ -76,25 +76,34 @@
   <!-- Caption -->
   <text x="420" y="638" text-anchor="middle" font-size="11.5" fill="#5c5247">Unemployment is the shared signature of the descent; its price sign is set by the monetary regime alone.</text>
   <text x="420" y="657" text-anchor="middle" font-size="11.5" font-style="italic" fill="#5c5247">The right-hand quadrants are one scarcinal event in two monetary regimes.</text>
-  <!-- reading path: May to August to September 2026 -->
+  <!-- reading path: May to August to September 2026, then October unplottable -->
   <!-- May 2026, faintest -->
   <circle cx="455" cy="150" r="3.5" fill="none" stroke="#8a3324" stroke-width="1" opacity="0.3"/>
   <text x="466" y="147" font-size="8.5" fill="#8a3324" opacity="0.45">May 2026 &#183; CPI 4.2% &#183; U 4.3%</text>
   <line x1="453" y1="155" x2="442" y2="211" stroke="#8a3324" stroke-width="1" stroke-dasharray="3 3" opacity="0.3"/>
 
+  <!-- October 2026: unemployment known, inflation rate does not exist -->
+  <line x1="440" y1="108" x2="440" y2="326" stroke="#2b2622" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.75"/>
+  <line x1="434" y1="108" x2="446" y2="108" stroke="#2b2622" stroke-width="1.3" opacity="0.75"/>
+  <line x1="434" y1="326" x2="446" y2="326" stroke="#2b2622" stroke-width="1.3" opacity="0.75"/>
+  <text x="430" y="122" text-anchor="end" font-size="11.5" font-style="italic" fill="#2b2622">October 2026 &#183; U 4.1%</text>
+  <text x="430" y="139" text-anchor="end" font-size="10.5" fill="#5c5247">inflation rate not published:</text>
+  <text x="430" y="154" text-anchor="end" font-size="10.5" fill="#5c5247">no October 2025 prices were collected</text>
+  <text x="430" y="171" text-anchor="end" font-size="9.5" font-style="italic" fill="#8a8073">the height of this line cannot be computed</text>
+
   <!-- August 2026, prior reading -->
-  <circle cx="440" cy="216" r="4.5" fill="none" stroke="#8a3324" stroke-width="1.2" opacity="0.5"/>
+  <circle cx="440" cy="216" r="4.5" fill="#faf6ee" stroke="#8a3324" stroke-width="1.2" opacity="0.85"/>
   <text x="430" y="213" text-anchor="end" font-size="9" fill="#8a3324" opacity="0.6">August 2026</text>
   <text x="430" y="225" text-anchor="end" font-size="8.5" fill="#8a3324" opacity="0.6">CPI 3.4% &#183; U 4.1%</text>
 
   <!-- the reversal: August back out to September -->
   <path d="M442,211 q16,-6 4,-13" fill="none" stroke="#8a3324" stroke-width="1.7" marker-end="url(#arrowox)"/>
 
-  <!-- September 2026, current -->
+  <!-- September 2026, last month with both coordinates -->
   <circle cx="447.5" cy="190" r="13" fill="none" stroke="#8a3324" stroke-width="1" opacity="0.5"/>
   <circle cx="447.5" cy="190" r="7" fill="#8a3324" stroke="#faf6ee" stroke-width="2"/>
   <line x1="452" y1="202" x2="464" y2="286" stroke="#8a3324" stroke-width="1" opacity="0.55"/>
   <text x="468" y="290" font-size="11.5" font-style="italic" fill="#8a3324">September 2026</text>
   <text x="468" y="304" font-size="10.5" fill="#8a3324">CPI 3.7% &#183; U 4.2%</text>
-  <text x="468" y="318" font-size="9.5" fill="#8a8073">both coordinates worse than August</text>
+  <text x="468" y="318" font-size="9.5" fill="#8a8073">the last month with both coordinates</text>
 </svg>
