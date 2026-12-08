@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Chip Nobody Sells &middot; Scarcinality</title>
+<meta name="description" content="NVIDIA books 69 percent of the money spent on AI silicon and supplies 63 percent of the compute. The difference is Google, which designs a quarter of the world's AI processors, sells none of them, and therefore holds zero percent of the market. The chokepoint under every challenger is Korean memory.">
+<meta property="og:image" content="https://www.scarcinality.com/assets/og/dispatch-chip-nobody-sells.png">
+<meta property="og:image:alt" content="The Chip Nobody Sells. A Scarcinality card.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scarcinality">
+<meta property="og:title" content="The Chip Nobody Sells &middot; Scarcinality">
+<meta property="og:description" content="A market share is a ratio of sales, and NVIDIA's strongest competitor does not make sales. Google is 25 percent of AI compute and zero percent of the AI chip market. What that does to the dependence question, and to the country question underneath it.">
+<meta property="og:url" content="https://www.scarcinality.com/dispatch-chip-nobody-sells">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Chip Nobody Sells &middot; Scarcinality">
+<meta name="twitter:description" content="American companies hold 89.6 percent of disclosed AI chip revenue. NVIDIA manufactures none of it, TSMC makes it in Taiwan, and the memory beside every accelerator is mostly Korean. Huawei was stopped by HBM yield, not by SMIC.">
+<link rel="canonical" href="https://www.scarcinality.com/dispatch-chip-nobody-sells">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  .stamp{max-width:var(--measure);margin:1.4rem 0 0;padding:.9rem 1.05rem;
+   background:var(--parchment-deep);border-left:3px solid var(--oxblood);
+   font-family:var(--mono);font-size:.78rem;line-height:1.55;color:var(--ink-soft);}
+  .prose h2{font-family:var(--mono);font-weight:600;font-size:.82rem;letter-spacing:.1em;
+   text-transform:uppercase;color:var(--oxblood);margin:2.6rem 0 .4rem;}
+  .lead::first-letter{font-size:3.1rem;line-height:.8;float:left;padding:.06em .12em .02em 0;
+   color:var(--oxblood);font-weight:600;}
+  .pull{max-width:var(--measure);margin:2rem 0;padding:.2rem 0 .2rem 1.4rem;
+   border-left:3px solid var(--oxblood);font-style:italic;font-size:1.28rem;color:var(--ink);line-height:1.5;}
+  .fig{max-width:var(--measure);margin:1.8rem 0 .4rem;}
+  .fig svg{width:100%;height:auto;display:block;}
+  .fig figcaption{font-family:var(--mono);font-size:.67rem;color:var(--ink-faint);margin-top:.6rem;line-height:1.5;}
+  .formula{max-width:var(--measure);margin:1.4rem 0;padding:1rem 1.15rem;background:var(--parchment-deep);
+   border-left:3px solid var(--oxblood);
+   font-family:var(--mono);font-size:.8rem;line-height:1.75;color:var(--ink);}
+  .ledger-wrap{max-width:64rem;margin:1rem 0 0;overflow-x:auto;}
+  table.ledger{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.76rem;}
+  table.ledger th,table.ledger td{text-align:left;vertical-align:top;padding:.5rem .65rem;
+   border-bottom:1px solid var(--rule);}
+  table.ledger thead th{color:var(--oxblood);letter-spacing:.06em;text-transform:uppercase;
+   font-size:.66rem;border-bottom:1.5px solid var(--oxblood);}
+  table.ledger td.k{font-family:var(--serif);font-size:.98rem;font-weight:600;min-width:10rem;}
+  table.ledger td.r{font-family:var(--serif);font-size:.92rem;line-height:1.4;min-width:13rem;}
+  table.ledger td.n{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  table.ledger tr.mark td{border-bottom:1.5px solid var(--oxblood);}
+  table.ledger .who{font-weight:400;font-size:.86rem;color:#6b6256;}
+  .num{font-family:var(--mono);color:var(--oxblood);font-weight:600;white-space:nowrap;}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1px;
+   background:var(--rule);border:1px solid var(--rule);margin:1.8rem 0;max-width:64rem;}
+  .statgrid div{background:var(--parchment);padding:.9rem 1rem;}
+  .statgrid .sv{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.1;}
+  .statgrid .sl{font-family:var(--mono);font-size:.64rem;color:var(--ink-soft);line-height:1.5;margin-top:.2rem;}
+  @media(max-width:640px){ body{font-size:19px;} .statgrid .sv{font-size:1.3rem;} }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3FY40KFSG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-J3FY40KFSG');</script>
+</head>
+<body>
+<a class="site-note" href="https://vinboo.com/demo?from=partner" rel="sponsored noopener">
+  <span class="site-note-label">Sponsor</span>
+  <strong>Vinboo</strong>
+  <span class="site-note-text">Show photos or a PowerPoint on any screen with a browser, no app, no upload.</span>
+  <span class="site-note-go">See it live &rarr;</span>
+</a>
+
+<header class="site-header">
+  <a class="brand" href="/">Scarcinality</a>
+  <nav class="site-nav">
+    <a href="/cornerstone">Start</a><a href="/treatise">Treatise</a><a href="/theory">Theory</a>
+    <a href="/dispatches" aria-current="page">Dispatches</a><a href="/glossary">Glossary</a>
+    <a href="/curiosities">Curiosities</a><a href="/about">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="post-head">
+    <p class="post-meta">Dispatch &middot; Live industry &middot; as of 8 December 2026</p>
+    <h1>The Chip Nobody Sells</h1>
+    <p class="dek">NVIDIA books about 69 percent of the money spent on AI silicon. It supplies about 63 percent of the compute. The difference is a company that designs a quarter of the world&rsquo;s AI processors and sells none of them, which is why every market share table scores it at zero.</p>
+    <button class="share-btn" onclick="var b=this;navigator.clipboard.writeText('https://www.scarcinality.com'+window.location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')).then(function(){b.textContent='Link copied!';b.classList.add('copied');setTimeout(function(){b.textContent='Share this dispatch';b.classList.remove('copied');},2000)})">Share this dispatch</button>
+  </div>
+
+  <p class="stamp">A reading on concentration in AI silicon, built from company filings for the quarters ending between August and October 2026, the WSTS Autumn 2026 forecast, Epoch AI&rsquo;s compute estimates, and IDC shipment data for China. Three claims: the dependence on NVIDIA is real but smaller than revenue suggests, the measure that shows it is blind to the main alternative by construction, and the chokepoint that decides every challenge is memory rather than logic. One concession up front. Two of the figures here are outside estimates rather than reported numbers, and they are the ones carrying the argument. Conditional, falsifiable, not investment advice.</p>
+
+  <article class="prose">
+
+    <p class="lead">In the quarter that ended on 2 August 2026, Broadcom shipped something close to 800,000 AI processors. It did not design most of them. It cannot name the customer in its filings. The chips went into data centers that will never buy a GPU.</p>
+
+    <p>Epoch AI puts that output at roughly two million H100 equivalents. That is a serious fraction of the world&rsquo;s AI computing.</p>
+
+    <p>Almost none of it appears in any table of AI chip market share.</p>
+
+    <h2>What the money says</h2>
+
+    <p>Start with the figure everyone quotes. Take the revenue lines that are wholly or largely AI, from the companies that disclose them, at the most recent quarter each has reported.</p>
+
+    <div class="formula">
+      NVIDIA, Data Center, quarter to 25 Oct ........ $107.6 bn<br>
+      Broadcom, AI semiconductors, to 2 Aug ......... &nbsp;$16.7 bn<br>
+      Samsung, HBM, Q3 (Bernstein estimate) ......... &nbsp;&nbsp;$8.7 bn<br>
+      AMD, Data Center, to 26 Sep ................... &nbsp;&nbsp;$8.5 bn<br>
+      SK hynix, HBM, Q3 (Bernstein estimate) ........ &nbsp;&nbsp;$7.6 bn<br>
+      Intel, Data Center and AI, to 29 Oct .......... &nbsp;&nbsp;$7.3 bn<br>
+      <span style="color:#8a3324;font-weight:600">NVIDIA share of the disclosed total ........... &nbsp;&nbsp;&nbsp;68.8%</span>
+    </div>
+
+    <p>Sixty-nine percent. That is the number behind every claim that the AI boom runs on one company.</p>
+
+    <p>It is also measured in the wrong unit.</p>
+
+    <h2>What the silicon says</h2>
+
+    <p>Epoch AI estimates the same market in compute rather than dollars. Its reading for the second quarter of 2026 puts NVIDIA at 63 percent. Google&rsquo;s own processors come in at 25.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 368" role="img" aria-label="Two stacked columns comparing the same AI chip market on two measures. By share of 156.4 billion dollars of disclosed revenue, NVIDIA is 68.8 percent, Broadcom 10.7, Samsung HBM 5.6, AMD 5.4, SK hynix 4.9 and Intel 4.7, and Google does not appear at all. By estimated share of AI compute shipped, NVIDIA is 63 percent, Google 25, Amazon 5, AMD 4 and others 3. A dashed line marks Google at zero percent of revenue.">
+        <rect x="0" y="0" width="720" height="368" fill="#f6f2e9"/>
+        <text x="20" y="26" font-size="12" fill="#8a3324" font-family="IBM Plex Mono, monospace" font-weight="600">THE SAME MARKET, TWO YARDSTICKS</text>
+        <text x="20" y="42" font-size="9.5" fill="#8a8073" font-family="IBM Plex Mono, monospace">Who supplies AI computing, measured by money changing hands and by compute shipped.</text>
+        <text x="208" y="78" text-anchor="middle" font-size="10.5" fill="#211d18" font-family="IBM Plex Mono, monospace" font-weight="600">SHARE OF DISCLOSED REVENUE</text>
+        <text x="208" y="92" text-anchor="middle" font-size="8.5" fill="#8a8073" font-family="IBM Plex Mono, monospace">six reported lines, $156.4bn total</text>
+        <text x="512" y="78" text-anchor="middle" font-size="10.5" fill="#211d18" font-family="IBM Plex Mono, monospace" font-weight="600">SHARE OF COMPUTE SHIPPED</text>
+        <text x="512" y="92" text-anchor="middle" font-size="8.5" fill="#8a8073" font-family="IBM Plex Mono, monospace">Epoch AI estimate, Q2 2026</text>
+        <rect x="96" y="100.0" width="224" height="125.2" fill="#8a3324" stroke="#f6f2e9" stroke-width="1"/>
+        <text x="208" y="166.6" text-anchor="middle" font-size="11" fill="#f6f2e9" font-family="IBM Plex Mono, monospace" font-weight="600">NVIDIA 68.8%</text>
+        <rect x="96" y="225.2" width="224" height="19.5" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <rect x="96" y="244.7" width="224" height="10.2" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <rect x="96" y="254.9" width="224" height="9.8" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <rect x="96" y="264.7" width="224" height="8.9" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <rect x="96" y="273.6" width="224" height="8.6" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <rect x="400" y="100.0" width="224" height="114.7" fill="#8a3324" stroke="#f6f2e9" stroke-width="1"/>
+        <text x="512" y="161.3" text-anchor="middle" font-size="11" fill="#f6f2e9" font-family="IBM Plex Mono, monospace" font-weight="600">NVIDIA 63%</text>
+        <rect x="400" y="214.7" width="224" height="45.5" fill="#2f5670" stroke="#f6f2e9" stroke-width="1"/>
+        <text x="512" y="241.4" text-anchor="middle" font-size="11" fill="#f6f2e9" font-family="IBM Plex Mono, monospace" font-weight="600">Google 25%</text>
+        <rect x="400" y="260.2" width="224" height="9.1" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <rect x="400" y="269.3" width="224" height="7.3" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <rect x="400" y="276.5" width="224" height="5.5" fill="#c3b8a4" stroke="#f6f2e9" stroke-width="1"/>
+        <text x="208" y="298" text-anchor="middle" font-size="8.5" fill="#6b6256" font-family="IBM Plex Mono, monospace">Broadcom 10.7 · Samsung HBM 5.6 · AMD 5.4 · SK hynix 4.9 · Intel 4.7</text>
+        <text x="512" y="298" text-anchor="middle" font-size="8.5" fill="#6b6256" font-family="IBM Plex Mono, monospace">Amazon 5 · AMD 4 · other 3</text>
+        <line x1="96" y1="308" x2="320" y2="308" stroke="#2f5670" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text x="208" y="322" text-anchor="middle" font-size="9.5" fill="#2f5670" font-family="IBM Plex Mono, monospace" font-weight="600">Google 0%</text>
+        <path d="M394,237.4 C340,237.4 380,308 326,308" fill="none" stroke="#2f5670" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+        <text x="20" y="338" font-size="9" fill="#6b6256" font-family="IBM Plex Mono, monospace">Google designs a quarter of the world&rsquo;s AI compute and sells none of it, so every revenue table scores it at zero.</text>
+        <text x="20" y="353" font-size="9" fill="#8a8073" font-family="IBM Plex Mono, monospace">Revenue: company filings, most recent reported quarter. Compute: Epoch AI estimate in H100-equivalents.</text>
+      </svg>
+      <figcaption>Left: share of $156.4bn of disclosed AI revenue, from the most recent quarter each company has reported, with period ends between 2 August and 29 October 2026. Right: estimated share of AI compute shipped in the second quarter of 2026, in H100 equivalents. Sources: company results releases and SEC filings; Epoch AI. The two panels measure different things over slightly different periods and are placed side by side to show the gap, not to be subtracted.</figcaption>
+    </figure>
+
+    <p>Google does not sell its processors. It never has. They go into its own buildings, and the transaction that would create a revenue line does not happen.</p>
+
+    <p>Amazon does the same with Trainium. So does every hyperscaler building its own part.</p>
+
+    <p>So a quarter of the world&rsquo;s AI compute comes from a company holding zero percent of the AI chip market. It will hold zero percent no matter how many it builds.</p>
+
+    <div class="pull">A market share is a ratio of sales. The strongest competitor to NVIDIA does not make sales. The measurement cannot see the thing it is most important to see.</div>
+
+    <h2>Why it still runs on NVIDIA</h2>
+
+    <p>The correction cuts the dependence. It does not remove it.</p>
+
+    <p>Sixty-three percent of a market is dominance by any standard. NVIDIA&rsquo;s data center revenue grew 110 percent in a year, to $107.6 billion in one quarter. Nothing else in the industry moves like that.</p>
+
+    <p>And the alternatives are narrower than they look. A TPU runs Google&rsquo;s work. Trainium runs Amazon&rsquo;s. Neither is available to a startup, a bank or a government lab.</p>
+
+    <p>For everyone outside about five companies, the practical choice is NVIDIA or a long wait. That is the real dependence, and no compute estimate softens it.</p>
+
+    <h2>The country layer</h2>
+
+    <p>Now sort the same revenue by where the seller is incorporated.</p>
+
+    <p>American companies hold 89.6 percent of the disclosed AI chip revenue in that table. South Korean companies hold 10.4. Nobody else appears at all.</p>
+
+    <p>Read quickly, that is total American control of the most important industrial input of the decade. Read again and it is a statement about head offices.</p>
+
+    <p>NVIDIA does not manufacture anything. TSMC does, in Taiwan, and holds about 75 percent of the pure-play foundry market. The memory beside every accelerator is mostly Korean.</p>
+
+    <p>So the American position is a design position standing on a Taiwanese manufacturing base and a Korean memory base. Each layer is more concentrated than the one above it.</p>
+
+    <h2>The chokepoint is not the processor</h2>
+
+    <p>Here is what 2026 actually demonstrated, and it was not a lesson about logic chips.</p>
+
+    <p>Memory was 56.7 percent of the entire semiconductor market this year, against 28.9 percent last year. It supplied 79 percent of the industry&rsquo;s growth. WSTS attributes that to AI demand and to sharply higher prices.</p>
+
+    <p>Notice what that is. The AI boom bid up the price of ordinary memory until memory became the majority of all chip sales.</p>
+
+    <p>And only a sliver of it is the specialist part. Bernstein puts Samsung&rsquo;s HBM at $8.7 billion in a quarter when Samsung&rsquo;s memory revenue was about $107 billion. Eight percent.</p>
+
+    <p>The rest is conventional DRAM and flash, sold at prices AI set by consuming the supply.</p>
+
+    <h2>What this does to China</h2>
+
+    <p>The export control debate assumes the constraint is the processor. China&rsquo;s experience in 2026 says otherwise.</p>
+
+    <p>Huawei shipped 572,000 data center accelerators inside China in the first half of 2026. That is 28 percent of the Chinese market, against NVIDIA at 34. As a standing start under sanctions, it is a real achievement.</p>
+
+    <p>And the binding limit was not SMIC. Estimates put SMIC&rsquo;s advanced node capacity near 60,000 wafers a month in 2026, enough die for more than a million accelerators.</p>
+
+    <p>The limit was memory. CXMT&rsquo;s yield on eight layer HBM3 was put at about 25 percent in mid 2026, and lower on twelve layer parts.</p>
+
+    <p>China can print the logic. It cannot yet stack the memory. A country that wanted to constrain Chinese AI would target HBM, and a country that wanted to escape the constraint would build HBM.</p>
+
+    <div class="pull">Every serious challenger to NVIDIA, Google and Huawei alike, is limited by the same Korean-dominated component. The competition in logic is real. The dependence underneath it is shared.</div>
+
+    <h2>Who could actually displace it</h2>
+
+    <p>Four candidates, in the order the evidence supports.</p>
+
+    <p>The customers are first, and they are American. Google is already at a quarter of compute. Amazon, Meta, Microsoft and OpenAI are all building parts. This is the displacement that is happening now, and it moves share away from NVIDIA without moving it away from the United States.</p>
+
+    <p>Broadcom is second, and it is the quiet winner of that shift. It builds what the hyperscalers design. Its AI revenue grew 221 percent year over year.</p>
+
+    <p>China is third, constrained by memory rather than by logic, and improving on a schedule nobody outside can verify.</p>
+
+    <p>Europe and Japan are fourth and are not contenders in accelerators. Japan holds real positions in memory and materials. Europe holds ASML, without which none of this exists, and which this analysis has deliberately left out because lithography is a separate market.</p>
+
+    <h2>The case against this reading</h2>
+
+    <p>Four ways this is wrong.</p>
+
+    <p>The first is the data. Epoch&rsquo;s compute share is an estimate, built from reported revenue and known specifications. It is not a count. The Bernstein HBM figures are estimates from trade data. No memory maker publishes HBM revenue. The two numbers carrying my argument are the two I cannot verify from a filing.</p>
+
+    <p>The second is that compute share may be the wrong unit too. A TPU running Google&rsquo;s internal work is not competing for the same customer as a GPU sold to a bank. Counting them in one denominator assumes a single market that may not exist.</p>
+
+    <p>The third is that NVIDIA sells a software position, not a chip. CUDA is the switching cost, and a compute estimate measures silicon rather than lock-in. On that reading 63 percent understates the dependence.</p>
+
+    <p>The fourth is that memory scarcity is self-correcting in a way logic leadership is not. Samsung, SK hynix and Micron are all building. Capacity arrives in two to three years, prices fall, and the chokepoint I have described stops binding. Design leads persist. Shortages do not.</p>
+
+    <h2>What would prove this wrong</h2>
+
+    <p>If Google begins selling TPUs to outside customers, the revenue measure and the compute measure converge, and the central complaint in this piece dissolves. Watch for a TPU available on a cloud that Google does not own.</p>
+
+    <p>Say Epoch&rsquo;s next estimates put NVIDIA back above 70 percent of compute, with custom silicon stalled. Then the gap was one quarter&rsquo;s artifact, not a trend.</p>
+
+    <p>If a Chinese accelerator ships in volume with competitive domestic HBM, the memory chokepoint reading fails. The test is yield, not announcements. Watch CXMT on twelve layer parts.</p>
+
+    <p>And the cleanest test of all. Say memory prices fall through 2027 while AI capital spending holds up. Then the shortage was a supply cycle, not a structural constraint. The second half of this dispatch would be a cycle I mistook for a floor.</p>
+
+    <p style="margin-top:1.6rem;">Two cautions on method. The revenue shares run across quarters ending on six different dates, from 2 August to 29 October 2026. They are an ordering, not a clean snapshot. NVIDIA&rsquo;s data center line also includes networking and whole systems, which inflates its share of a silicon comparison. AMD&rsquo;s and Intel&rsquo;s include conventional server processors. Each correction would move the headline by a few points. None closes a gap of this size.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="tagline">Scarcinality: a theory of which shortage is real.</p>
+    <p>Built on Fisher, Keynes, and Minsky. Dispatches are conditional readings, not forecasts.</p>
+    <p class="follow"><a class="fb-follow" href="https://www.facebook.com/share/18FwXSExnf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.891.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>Follow on Facebook</a></p>
+  </div>
+</footer>
+
+<script src="/assets/actions.js" defer></script>
+<script src="/assets/cci-badge.js" defer></script>
+</body>
+</html>
