@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Majority &middot; Scarcinality</title>
+<meta name="description" content="National defense was 77.3 percent of federal outlays in 1946 and 13.1 percent in 2026, while real defense spending rose by a factor of 2.6. The share fell because the rest of the budget grew. Measured against discretionary outlays instead, defense is 47.7 percent and has barely moved in forty years.">
+<meta property="og:image" content="https://www.scarcinality.com/assets/og/dispatch-last-majority.png">
+<meta property="og:image:alt" content="The Last Majority. A Scarcinality card.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scarcinality">
+<meta property="og:title" content="The Last Majority &middot; Scarcinality">
+<meta property="og:description" content="Fiscal 1961 was the last year national defense was a majority of the federal budget. It is 13.1 percent now, and it is also still about half of everything Congress appropriates. Same spending, two denominators, two answers.">
+<meta property="og:url" content="https://www.scarcinality.com/dispatch-last-majority">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Last Majority &middot; Scarcinality">
+<meta name="twitter:description" content="Defense outlays grew 22.6 times since 1946. The budget grew 133.9 times. Social Security passed defense in 1993, Medicare in 2016, health in 2020 and net interest in 2024. Defense is now the fifth largest line in the budget.">
+<link rel="canonical" href="https://www.scarcinality.com/dispatch-last-majority">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  .stamp{max-width:var(--measure);margin:1.4rem 0 0;padding:.9rem 1.05rem;
+   background:var(--parchment-deep);border-left:3px solid var(--oxblood);
+   font-family:var(--mono);font-size:.78rem;line-height:1.55;color:var(--ink-soft);}
+  .prose h2{font-family:var(--mono);font-weight:600;font-size:.82rem;letter-spacing:.1em;
+   text-transform:uppercase;color:var(--oxblood);margin:2.6rem 0 .4rem;}
+  .lead::first-letter{font-size:3.1rem;line-height:.8;float:left;padding:.06em .12em .02em 0;
+   color:var(--oxblood);font-weight:600;}
+  .pull{max-width:var(--measure);margin:2rem 0;padding:.2rem 0 .2rem 1.4rem;
+   border-left:3px solid var(--oxblood);font-style:italic;font-size:1.28rem;color:var(--ink);line-height:1.5;}
+  .fig{max-width:var(--measure);margin:1.8rem 0 .4rem;}
+  .fig svg{width:100%;height:auto;display:block;}
+  .fig figcaption{font-family:var(--mono);font-size:.67rem;color:var(--ink-faint);margin-top:.6rem;line-height:1.5;}
+  .formula{max-width:var(--measure);margin:1.4rem 0;padding:1rem 1.15rem;background:var(--parchment-deep);
+   border-left:3px solid var(--oxblood);
+   font-family:var(--mono);font-size:.8rem;line-height:1.75;color:var(--ink);}
+  .ledger-wrap{max-width:64rem;margin:1rem 0 0;overflow-x:auto;}
+  table.ledger{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.76rem;}
+  table.ledger th,table.ledger td{text-align:left;vertical-align:top;padding:.5rem .65rem;
+   border-bottom:1px solid var(--rule);}
+  table.ledger thead th{color:var(--oxblood);letter-spacing:.06em;text-transform:uppercase;
+   font-size:.66rem;border-bottom:1.5px solid var(--oxblood);}
+  table.ledger td.k{font-family:var(--serif);font-size:.98rem;font-weight:600;min-width:10rem;}
+  table.ledger td.r{font-family:var(--serif);font-size:.92rem;line-height:1.4;min-width:13rem;}
+  table.ledger td.n{font-variant-numeric:tabular-nums;white-space:nowrap;}
+  table.ledger tr.mark td{border-bottom:1.5px solid var(--oxblood);}
+  table.ledger .who{font-weight:400;font-size:.86rem;color:#6b6256;}
+  .num{font-family:var(--mono);color:var(--oxblood);font-weight:600;white-space:nowrap;}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1px;
+   background:var(--rule);border:1px solid var(--rule);margin:1.8rem 0;max-width:64rem;}
+  .statgrid div{background:var(--parchment);padding:.9rem 1rem;}
+  .statgrid .sv{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.1;}
+  .statgrid .sl{font-family:var(--mono);font-size:.64rem;color:var(--ink-soft);line-height:1.5;margin-top:.2rem;}
+  @media(max-width:640px){ body{font-size:19px;} .statgrid .sv{font-size:1.3rem;} }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3FY40KFSG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-J3FY40KFSG');</script>
+</head>
+<body>
+<a class="site-note" href="https://vinboo.com/demo?from=partner" rel="sponsored noopener">
+  <span class="site-note-label">Sponsor</span>
+  <strong>Vinboo</strong>
+  <span class="site-note-text">Show photos or a PowerPoint on any screen with a browser, no app, no upload.</span>
+  <span class="site-note-go">See it live &rarr;</span>
+</a>
+
+<header class="site-header">
+  <a class="brand" href="/">Scarcinality</a>
+  <nav class="site-nav">
+    <a href="/cornerstone">Start</a><a href="/treatise">Treatise</a><a href="/theory">Theory</a>
+    <a href="/dispatches" aria-current="page">Dispatches</a><a href="/glossary">Glossary</a>
+    <a href="/curiosities">Curiosities</a><a href="/about">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="post-head">
+    <p class="post-meta">Dispatch &middot; Federal budget &middot; as of 15 December 2026</p>
+    <h1>The Last Majority</h1>
+    <p class="dek">National defense was 77.3 percent of federal spending in 1946 and 13.1 percent in 2026. Over the same eighty years, defense spending itself rose by a factor of 2.6 after inflation. Both figures are correct. The gap between them is the whole story.</p>
+    <button class="share-btn" onclick="var b=this;navigator.clipboard.writeText('https://www.scarcinality.com'+window.location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')).then(function(){b.textContent='Link copied!';b.classList.add('copied');setTimeout(function(){b.textContent='Share this dispatch';b.classList.remove('copied');},2000)})">Share this dispatch</button>
+  </div>
+
+  <p class="stamp">A reading on how defense spending is measured, built from OMB Historical Tables in the fiscal 2027 budget, the Treasury&rsquo;s final statement for fiscal 2026, and BEA national accounts. Three claims. The fall in defense&rsquo;s budget share records growth in the rest of the budget rather than a cut to defense. The same spending measured against discretionary outlays has moved very little in forty years. And those two measures are about to disagree in public over fiscal 2027. One concession up front. The 1946 base year does real work here, and a different base gives a different headline. Conditional, falsifiable, not investment advice.</p>
+
+  <article class="prose">
+
+    <p class="lead">On 17 January 1961, Dwight Eisenhower gave a farewell address from the Oval Office. It was televised. It ran under ten minutes.</p>
+
+    <p>One paragraph of it is still quoted. He warned the country about the military-industrial complex. The danger was influence it might acquire, whether it sought that influence or not.</p>
+
+    <p>That speech fell inside fiscal 1961. In that year defense took 50.8 percent of all federal spending.</p>
+
+    <p>It was the last time.</p>
+
+    <p>Sixty-five fiscal years later the figure is 13.1 percent. Read that as a retreat and you have read it backwards.</p>
+
+    <div class="statgrid">
+      <div><p class="sv">77.3% to 13.1%</p><p class="sl">National defense as a share of all federal outlays, fiscal 1946 and fiscal 2026</p></div>
+      <div><p class="sv">2.61 times</p><p class="sl">Real growth in defense spending since 1946, on BEA quantity indexes</p></div>
+      <div><p class="sv">10.84 times</p><p class="sl">Real growth in the economy over the same years</p></div>
+      <div><p class="sv">Fifth</p><p class="sl">Defense&rsquo;s rank among federal budget lines in fiscal 2026, behind Social Security, Medicare, net interest and health</p></div>
+    </div>
+
+    <h2>The number that did not fall</h2>
+
+    <p>In fiscal 1946 the federal government spent $55.2 billion. Of that, $42.7 billion went to national defense.</p>
+
+    <p>In fiscal 2026 it spent $7,395.8 billion. Of that, $965.2 billion went to national defense.</p>
+
+    <p>Defense outlays grew 22.6 times. The budget grew 133.9 times.</p>
+
+    <p>That is the entire explanation. Nothing was cut.</p>
+
+    <p>Dollars from 1946 are not dollars from 2026. Do it in volume instead. The Bureau of Economic Analysis publishes quantity indexes that take the inflation out. On that measure defense is 2.61 times its 1946 level. The economy is 10.84 times larger.</p>
+
+    <p>The economy grew about four times as much. That is the fall in the GDP share, from 12.3 percent to 3.7 percent. It has the same shape as the budget share.</p>
+
+    <p>Defense is genuinely cyclical. Real defense spending fell in 38 of the 79 years after 1946. It outgrew the economy in only 30 of them. But the troughs keep arriving higher than the last ones. The 2025 level sits about 3 percent below the all-time peak, which was 2010.</p>
+
+    <p>Two counterfactuals bracket the whole argument.</p>
+
+    <div class="formula">
+      Fiscal 2026, as it happened<br>
+      &nbsp;&nbsp;Total outlays ............................. $7,395.8 bn<br>
+      &nbsp;&nbsp;National defense .......................... &nbsp;&nbsp;$965.2 bn<br>
+      <br>
+      If defense had held its 1946 share of 77.28%<br>
+      &nbsp;&nbsp;National defense would be ................. $5,715.5 bn<br>
+      <br>
+      If the budget had grown only as fast as defense<br>
+      &nbsp;&nbsp;<span style="color:#8a3324;font-weight:600">Total outlays would be .................... $1,249.0 bn</span>
+    </div>
+
+    <p>The second line is the one to sit with. Hold defense where it is. Let every other line grow at the pace defense grew. The federal government would spend $1.25 trillion a year.</p>
+
+    <h2>What arrived instead</h2>
+
+    <p>In fiscal 1946 four budget lines came to 8.5 percent of federal spending. They were Social Security, Medicare, health, and net interest. Medicare did not exist yet, so it contributed nothing. Net interest was most of the rest.</p>
+
+    <p>In fiscal 2026 those same four lines came to 65.1 percent.</p>
+
+    <p>Defense did not leave the budget. It fell from first place to fifth, one line at a time. Each crossing has a date.</p>
+
+    <div class="ledger-wrap">
+    <table class="ledger">
+      <thead><tr><th>Budget line</th><th>First fiscal year above defense</th><th>Fiscal 2026 outlays</th><th>Share of outlays</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Social Security</td><td class="n">1993</td><td class="n">$1,667.1 bn</td><td class="n">22.5%</td></tr>
+        <tr><td class="k">Medicare</td><td class="n">2016</td><td class="n">$1,072.6 bn</td><td class="n">14.5%</td></tr>
+        <tr><td class="k">Net interest</td><td class="n">2024</td><td class="n">$1,051.8 bn</td><td class="n">14.2%</td></tr>
+        <tr><td class="k">Health</td><td class="n">2020</td><td class="n">$1,025.6 bn</td><td class="n">13.9%</td></tr>
+        <tr class="mark"><td class="k">National defense</td><td class="n"><span class="who">first until 1993</span></td><td class="n">$965.2 bn</td><td class="n">13.1%</td></tr>
+        <tr><td class="k">Income security</td><td class="n"><span class="who">never</span></td><td class="n">$694.2 bn</td><td class="n">9.4%</td></tr>
+        <tr><td class="k">Veterans benefits</td><td class="n"><span class="who">never</span></td><td class="n">$416.2 bn</td><td class="n">5.6%</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <p>Medicare first passed defense in 2016. It has stayed above every year since 2023. Health first passed it in 2020 and has not fallen back. Social Security has been the larger line in all 33 years since 1993.</p>
+
+    <p class="pull">Net interest is now a bigger line in the federal budget than national defense. It buys nothing. It is the bill for everything already bought.</p>
+
+    <p>That crossing is the newest. It happened in fiscal 2024 and it held in 2025 and 2026.</p>
+
+    <h2>The other denominator</h2>
+
+    <p>Here is where the share statistic turns on you.</p>
+
+    <p>Congress does not vote on most of the budget each year. Social Security, Medicare and Medicaid pay out under standing law. Interest pays itself. What remains is called discretionary spending. It is the part the appropriations bills actually set.</p>
+
+    <p>In 1962 discretionary spending was 67.5 percent of all federal outlays. In 2025 it was 26.7 percent.</p>
+
+    <p>Now take the same defense numerator and divide it by that smaller denominator.</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 720 350" role="img" aria-label="Two lines on one chart, both measuring national defense spending from 1946 to 2026. The first is defense as a share of all federal outlays. It starts at 77.3 percent in 1946, falls to 37 percent by 1947, returns to about 70 percent during Korea, crosses below half in 1962, and declines to 13.1 percent in 2026. The second is defense discretionary spending as a share of all discretionary outlays, available from 1962. It starts at 73 percent, falls to about 49 percent by 1980, rises to 61 percent in 1985, and sits at 47.7 percent in 2025, roughly where it has been for forty years. A dashed reference line marks half the budget, which the first line crosses in 1961.">
+      <rect x="0" y="0" width="720" height="350" fill="#f6f2e9"/>
+      <text x="20" y="24" font-size="12" fill="#8a3324" font-family="IBM Plex Mono, monospace" font-weight="600">ONE NUMERATOR, TWO DENOMINATORS</text>
+      <line x1="56" y1="272.0" x2="700" y2="272.0" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+      <text x="48" y="275.5" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="end">0%</text>
+      <line x1="56" y1="211.5" x2="700" y2="211.5" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+      <text x="48" y="215.0" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="end">20%</text>
+      <line x1="56" y1="151.0" x2="700" y2="151.0" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+      <text x="48" y="154.5" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="end">40%</text>
+      <line x1="56" y1="90.5" x2="700" y2="90.5" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+      <text x="48" y="94.0" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="end">60%</text>
+      <line x1="56" y1="30.0" x2="700" y2="30.0" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+      <text x="48" y="33.5" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="end">80%</text>
+      <line x1="56" y1="120.8" x2="700" y2="120.8" stroke="#b9ad99" stroke-width="1.1" stroke-dasharray="5 3" fill="none"/>
+      <text x="196" y="113.8" font-size="10" fill="#6b6256" font-family="IBM Plex Mono, monospace">half the budget</text>
+      <line x1="56" y1="272" x2="700" y2="272" stroke="#b9ad99" stroke-width="1.2" fill="none"/>
+      <line x1="88.2" y1="272" x2="88.2" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="88.2" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">1950</text>
+      <line x1="168.7" y1="272" x2="168.7" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="168.7" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">1960</text>
+      <line x1="249.2" y1="272" x2="249.2" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="249.2" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">1970</text>
+      <line x1="329.7" y1="272" x2="329.7" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="329.7" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">1980</text>
+      <line x1="410.2" y1="272" x2="410.2" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="410.2" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">1990</text>
+      <line x1="490.7" y1="272" x2="490.7" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="490.7" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">2000</text>
+      <line x1="571.2" y1="272" x2="571.2" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="571.2" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">2010</text>
+      <line x1="651.7" y1="272" x2="651.7" y2="276" stroke="#b9ad99" stroke-width="1" fill="none"/>
+      <text x="651.7" y="289" font-size="10" fill="#8a8073" font-family="IBM Plex Mono, monospace" text-anchor="middle">2020</text>
+      <path d="M184.8,51.3 L192.8,56.3 L200.9,61.7 L208.9,73.7 L217.0,73.9 L225.1,67.5 L233.1,61.3 L241.2,58.7 L249.2,66.1 L257.2,76.9 L265.3,85.3 L273.4,93.1 L281.4,95.4 L289.4,104.3 L297.5,117.1 L305.6,122.4 L313.6,127.3 L321.6,124.8 L329.7,124.6 L337.8,116.8 L345.8,99.5 L353.9,92.3 L361.9,90.2 L369.9,87.9 L378.0,83.1 L386.1,79.6 L394.1,82.5 L402.1,83.9 L410.2,90.7 L418.2,90.7 L426.3,100.5 L434.4,108.1 L442.4,114.2 L450.4,120.1 L458.5,121.0 L466.6,121.7 L474.6,123.9 L482.6,126.3 L490.7,126.8 L498.8,129.3 L506.8,128.2 L514.9,123.4 L522.9,118.5 L531.0,117.8 L539.0,117.3 L547.0,112.9 L555.1,108.8 L563.1,111.5 L571.2,117.3 L579.2,114.9 L587.3,113.0 L595.4,114.5 L603.4,119.0 L611.5,121.4 L619.5,122.7 L627.5,123.3 L635.6,122.7 L643.6,119.1 L651.7,139.4 L659.8,134.9 L667.8,135.3 L675.9,130.1 L683.9,129.9 L692.0,127.8" stroke="#2f5670" stroke-width="1.9" fill="none" stroke-linejoin="round"/>
+      <path d="M56.0,38.2 L64.0,159.7 L72.1,179.5 L80.2,169.6 L88.2,174.5 L96.2,115.4 L104.3,66.0 L112.3,62.1 L120.4,61.7 L128.4,83.1 L136.5,89.9 L144.6,92.5 L152.6,100.1 L160.7,111.0 L168.7,114.1 L176.8,118.5 L184.8,123.8 L192.8,126.9 L200.9,132.2 L208.9,142.5 L217.0,141.4 L225.1,134.8 L233.1,132.9 L241.2,136.1 L249.2,145.7 L257.2,158.5 L265.3,168.2 L273.4,177.6 L281.4,182.9 L289.4,193.3 L297.5,199.1 L305.6,200.1 L313.6,203.1 L321.6,202.2 L329.7,203.4 L337.8,201.8 L345.8,196.8 L353.9,193.4 L361.9,191.2 L369.9,191.2 L378.0,188.5 L386.1,187.0 L394.1,189.5 L402.1,191.7 L410.2,199.7 L418.2,209.6 L426.3,206.7 L434.4,209.5 L442.4,213.7 L450.4,217.7 L458.5,220.5 L466.6,220.9 L474.6,222.9 L482.6,223.1 L490.7,222.2 L498.8,222.5 L506.8,219.6 L514.9,215.3 L522.9,211.9 L531.0,211.4 L539.0,212.6 L547.0,210.9 L555.1,209.5 L563.1,215.2 L571.2,211.3 L579.2,212.8 L587.3,213.9 L595.4,216.6 L603.4,219.9 L611.5,223.7 L619.5,225.4 L627.5,226.5 L635.6,225.5 L643.6,225.4 L651.7,238.4 L659.8,238.6 L667.8,235.1 L675.9,231.5 L683.9,232.8 L692.0,232.5 L700.0,232.5" stroke="#8a3324" stroke-width="2.3" fill="none" stroke-linejoin="round"/>
+      <circle cx="176.8" cy="118.5" r="3.4" fill="#8a3324"/>
+      <line x1="176.8" y1="125.5" x2="176.8" y2="186" stroke="#b9ad99" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+      <text x="176.8" y="200" font-size="10.5" fill="#211d18" font-family="IBM Plex Mono, monospace" text-anchor="middle" font-weight="600">1961</text>
+      <text x="176.8" y="213" font-size="9.5" fill="#6b6256" font-family="IBM Plex Mono, monospace" text-anchor="middle">last year above half</text>
+      <circle cx="56.0" cy="38.2" r="3" fill="#8a3324"/>
+      <circle cx="700.0" cy="232.5" r="3" fill="#8a3324"/>
+      <circle cx="692.0" cy="127.8" r="3" fill="#2f5670"/>
+      <text x="67.0" y="40.2" font-size="11" fill="#8a3324" font-family="IBM Plex Mono, monospace" font-weight="600">77.3%</text>
+      <text x="698" y="251.5" font-size="11" fill="#8a3324" font-family="IBM Plex Mono, monospace" font-weight="600" text-anchor="end">13.1%</text>
+      <text x="698" y="117.8" font-size="11" fill="#2f5670" font-family="IBM Plex Mono, monospace" font-weight="600" text-anchor="end">47.7%</text>
+      <line x1="56" y1="312" x2="82" y2="312" stroke="#8a3324" stroke-width="2.3" fill="none"/>
+      <text x="88" y="316" font-size="10.5" fill="#211d18" font-family="IBM Plex Mono, monospace">Defense as a share of ALL federal outlays</text>
+      <line x1="56" y1="331" x2="82" y2="331" stroke="#2f5670" stroke-width="1.9" fill="none"/>
+      <text x="88" y="335" font-size="10.5" fill="#211d18" font-family="IBM Plex Mono, monospace">Defense as a share of DISCRETIONARY outlays</text>
+      </svg>
+      <figcaption>National defense measured two ways, fiscal 1946 through fiscal 2026. The red line is budget function 050 as a share of total federal outlays, from OMB Historical Tables 3.1 and 1.1, with fiscal 2026 from the Treasury&rsquo;s September 2026 Monthly Treasury Statement. The blue line is defense discretionary outlays as a share of all discretionary outlays, from OMB Historical Table 8.1, which begins in 1962 and runs through 2025. Same spending. Two answers.</figcaption>
+    </figure>
+
+    <p>By that measure defense was 73.0 percent in 1962. Then 48.7 percent in 1980, 60.9 percent in 1985, and 47.7 percent in 2025. It bottomed at 43.9 percent in 2020. It has risen in four of the five years since.</p>
+
+    <p>Defense is still about half of everything Congress appropriates. It has been for forty years.</p>
+
+    <p>So one honest measure says defense is near a postwar low. Another honest measure says it has barely moved. The numerator is identical. The disagreement is entirely in what you put underneath it.</p>
+
+    <h2>The argument happening now</h2>
+
+    <p>This is not a historical point. It is the live budget fight.</p>
+
+    <p>In April the administration made its request. It asked for $1.5 trillion in total budgetary resources for fiscal 2027. Its own topline document calls that a 42 percent increase. In dollars, $445 billion over 2026. Of the total, $1.1 trillion is base discretionary budget authority for the department. The remaining $350 billion was to come through reconciliation, which needs only a majority.</p>
+
+    <p>Note the unit. Budgetary resources are not outlays. Money authorized in 2027 gets spent over several years. The request is a commitment. The $965.2 billion is a payment. They are not the same kind of number.</p>
+
+    <p>Congress has not settled it. On 11 December the Senate passed a stopgap, 82 to 14. The House had passed it two days earlier. It carries most agencies at current levels to 19 March. It finishes only three full-year bills. Veterans Affairs, military construction, and the legislative branch.</p>
+
+    <p>The Pentagon&rsquo;s own appropriation is not among them.</p>
+
+    <p>OMB&rsquo;s April projections show what the request would do to the two measures. Defense discretionary outlays rise from $903.2 billion in 2026 to $1,035.0 billion in 2027. Defense goes from 47.7 percent of discretionary outlays to 51.8 percent. By 2028 it is 55.9 percent. Against total outlays it would move from roughly 13 percent to roughly 13 percent.</p>
+
+    <p>One instrument shows the largest defense buildup since Reagan. The other shows nothing happening. Both are reading the same appropriation.</p>
+
+    <h2>When the share is the right number</h2>
+
+    <p>The case against this piece is strong and worth saying plainly.</p>
+
+    <p>Share of GDP measures burden, and burden is real. A country spending 12 percent of output on arms gives things up. A country spending 3.7 percent does not. NATO&rsquo;s 2 percent target is a share for exactly that reason. It is a rough proxy for what a member can sustain.</p>
+
+    <p>Share of the budget measures crowding, which is also real. Under a binding total, a dollar to defense is a dollar unavailable elsewhere. The long-run trend does not touch that.</p>
+
+    <p>And the share of total outlays reports something important about the government itself. Three quarters of spending now runs on standing law. The part that answers to an election is small. That is a finding, not an artifact.</p>
+
+    <p>The claim here is narrower. One question gets asked of the share more than any other. Has defense been cut? For that, it is the wrong instrument.</p>
+
+    <h2>What would prove this wrong</h2>
+
+    <p>The reading is that the falling share records denominator growth, not a shrinking numerator. Three ways it fails.</p>
+
+    <p>Real defense spending falls for three consecutive years while the budget share holds flat. Then the share is tracking a real contraction. The argument here is backwards. BEA publishes the quantity index each year.</p>
+
+    <p>Net interest drops back below national defense in fiscal 2027. That is the most likely of these to flip. Interest depends on rates, not on any appropriation. The gap in 2026 was $86.6 billion. One good year on refinancing could close it. If it reverses, the fifth-place claim reverses with it.</p>
+
+    <p>And the base year. If this only works from 1946, it is an artifact of where I started. Calendar 1946 already contains most of demobilization. So the series opens at 12.3 percent of GDP. The 1944 wartime peak was 43.3 percent. Start at the 1948 trough and defense growth since looks roughly twice as large. Start in 1944 and it is deeply negative. I picked the first full postwar year. A reader who prefers 1948 should expect a different headline and the same conclusion.</p>
+
+    <p>The cleanest test arrives on 19 March. Say the appropriation lands near the $1.1 trillion request. The discretionary measure will record a buildup. The total-outlays measure will record nothing. If the two ever agree again, the change happened in the rest of the budget. Not in the Pentagon.</p>
+
+    <p style="margin-top:1.6rem;">Three cautions on method. Budget figures here are fiscal years, on OMB and Treasury definitions. The real growth indexes are calendar years, from BEA. BEA counts purchases of goods and services, not budget outlays. So it reports a larger defense number. For 2025 that is $1,124.9 billion against OMB&rsquo;s $916.1 billion. The two are not interchangeable. They are never mixed inside one ratio here. Fiscal 2026 comes from the Treasury&rsquo;s final monthly statement, not OMB. OMB&rsquo;s last published actual is 2025. The two differ slightly on 2025 itself. The 2026 through 2028 figures from Table 8.1 are projections, made in April 2026. One has already missed. It put 2026 total outlays $144.6 billion above what Treasury later reported.</p>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="tagline">Scarcinality: a theory of which shortage is real.</p>
+    <p>Built on Fisher, Keynes, and Minsky. Dispatches are conditional readings, not forecasts.</p>
+    <p class="follow"><a class="fb-follow" href="https://www.facebook.com/share/18FwXSExnf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.891.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>Follow on Facebook</a></p>
+  </div>
+</footer>
+
+<script src="/assets/actions.js" defer></script>
+<script src="/assets/cci-badge.js" defer></script>
+</body>
+</html>
