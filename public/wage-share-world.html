@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Same Curve, Everywhere · Scarcinality</title>
+<meta name="description" content="Unemployment, real GDP growth, inflation, and the national debt from 1940 to 2026, drawn over a band chart of which party held the White House. Toggle each series and judge the record for yourself.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scarcinality">
+<meta property="og:title" content="The Same Curve, Everywhere · Scarcinality">
+<meta property="og:description" content="Labor's share of national income in 24 rich countries, 1960 to 2025. All 24 are below their peak and 16 of them peaked between 1970 and 1981. Only two have their lowest reading on record in the latest year of data.">
+<meta property="og:url" content="https://www.scarcinality.com/wage-share-world">
+<meta property="og:image" content="https://www.scarcinality.com/assets/og/wage-share-world.png">
+<meta property="og:image:alt" content="The Same Curve, Everywhere. A Scarcinality card.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Same Curve, Everywhere · Scarcinality">
+<meta name="twitter:description" content="Twenty four small charts, one shape. Labor's share of income peaked across the rich world in the 1970s and has fallen in every single country since.">
+<meta name="twitter:image" content="https://www.scarcinality.com/assets/og/wage-share-world.png">
+<link rel="canonical" href="https://www.scarcinality.com/wage-share-world">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+.map-header {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem;
+  padding: .75rem clamp(1.1rem,5vw,3rem);
+  border-bottom: 1px solid var(--rule);
+  background: var(--parchment);
+}
+.map-header h1 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.source-badge { font-family: var(--mono); font-size: .62rem; letter-spacing: .08em; color: var(--ink-faint); text-transform: uppercase; }
+
+.curio-switch { display: flex; overflow-x: auto; gap: .4rem; padding: .45rem clamp(1.1rem,5vw,3rem); border-bottom: 1px solid var(--rule); background: var(--parchment); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.curio-switch::-webkit-scrollbar { display: none; }
+.curio-switch a { font-family: var(--mono); font-size: .58rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; padding: .28rem .6rem; border: 1px solid var(--rule); border-radius: 2px; color: var(--ink-faint); text-decoration: none; flex-shrink: 0; }
+.curio-switch a[aria-current], .curio-switch a:hover { color: var(--ink); border-color: var(--ink-faint); background: var(--parchment-deep, #dfd5c4); }
+/* curio-switch group colors, from the phase-plane quadrant palette */
+.curio-switch a.g-health  { color:#3f6b3a; border-color:#c2cfbc; }
+.curio-switch a.g-comm    { color:#7a5a18; border-color:#d8cba8; }
+.curio-switch a.g-energy  { color:#2f5670; border-color:#bcc8d2; }
+.curio-switch a.g-pol     { color:#8a3324; border-color:#dbbfb8; }
+.curio-switch a.g-health[aria-current], .curio-switch a.g-health:hover { color:#2f5230; border-color:#3f6b3a; background:#e7ece4; }
+.curio-switch a.g-comm[aria-current],   .curio-switch a.g-comm:hover   { color:#5e4512; border-color:#7a5a18; background:#f0e9d8; }
+.curio-switch a.g-energy[aria-current], .curio-switch a.g-energy:hover { color:#234155; border-color:#2f5670; background:#e3e9ee; }
+.curio-switch a.g-pol[aria-current],    .curio-switch a.g-pol:hover    { color:#6f281c; border-color:#8a3324; background:#f2e4e0; }
+.curio-switch a[aria-current] { font-weight:500; }
+.curio-switch a.g-first { margin-left:.55rem; }
+
+.chart-wrap { max-width: 76rem; margin: 0 auto; padding: 1.6rem clamp(1.1rem,5vw,3rem) 3rem; }
+
+
+.ctl { display:flex; gap:1.4rem; flex-wrap:wrap; align-items:baseline; margin-bottom:1.3rem; }
+.ctl-grp { display:flex; gap:.4rem; align-items:baseline; flex-wrap:wrap; }
+.ctl-lab { font-family:var(--mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-right:.15rem; }
+.ctl button { font-family:var(--mono); font-size:.62rem; letter-spacing:.06em; text-transform:uppercase;
+  padding:.26rem .6rem; border:1px solid var(--rule); border-radius:2px; background:var(--parchment);
+  color:var(--ink-faint); cursor:pointer; }
+.ctl button:hover { color:var(--ink); border-color:var(--ink-faint); }
+.ctl button[aria-pressed="true"] { color:#8a3324; border-color:#8a3324; background:#f2e4e0; font-weight:500; }
+
+#grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(196px,1fr)); gap:.55rem; }
+.cell { border:1px solid var(--rule); background:var(--parchment); }
+svg.sm { width:100%; height:auto; display:block; }
+svg.sm-us { outline:1px solid #8a3324; outline-offset:-1px; }
+
+.sub { font-family:var(--mono); font-size:.68rem; color:var(--ink-soft); line-height:1.7; margin:.1rem 0 1.2rem; max-width:52rem; }
+.sec-head { font-family:var(--mono); font-size:.66rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink); margin:2.6rem 0 .3rem; border-top:1px solid var(--rule); padding-top:1rem; }
+#db { margin-top:.4rem; overflow-x:auto; }
+#db-svg { width:100%; min-width:540px; height:auto; display:block; }
+
+.keyrow { display:flex; gap:1.3rem; flex-wrap:wrap; font-family:var(--mono); font-size:.64rem; color:var(--ink-faint); margin:.7rem 0 0; align-items:center; line-height:1.6; }
+.keyrow .kd { width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:.33rem; vertical-align:-1px; }
+
+.statgrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1.1rem; margin:1.8rem 0 0; }
+.statgrid > div { border-top:2px solid var(--oxblood); padding-top:.55rem; }
+.sv { font-family:var(--mono); font-size:1.4rem; color:var(--ink); margin:0 0 .25rem; line-height:1.1; }
+.sl { font-family:var(--mono); font-size:.66rem; color:var(--ink-soft); line-height:1.6; margin:0; }
+
+.prose-note { max-width:54rem; font-family:var(--mono); font-size:.72rem; color:var(--ink-soft); line-height:1.7; margin-top:1.8rem; border-top:1px solid var(--rule); padding-top:1rem; }
+.prose-note strong { color:var(--ink); font-weight:500; }
+.prose-note p { margin:0 0 .95rem; }
+.prose-note p:last-child { margin-bottom:0; }
+
+@media (max-width: 580px) {
+  .site-header { padding: .8rem 1rem; }
+  .site-nav { display: flex; overflow-x: auto; flex-wrap: nowrap; gap: 1.2rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+  .party-legend { margin-left: 0; }
+}
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3FY40KFSG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J3FY40KFSG');
+</script>
+</head>
+<body>
+<a class="site-note" href="https://vinboo.com/demo?from=partner" rel="sponsored noopener">
+  <span class="site-note-label">Sponsor</span>
+  <strong>Vinboo</strong>
+  <span class="site-note-text">Show photos or a PowerPoint on any screen with a browser, no app, no upload.</span>
+  <span class="site-note-go">See it live &rarr;</span>
+</a>
+
+<header class="site-header">
+  <a class="brand" href="/">Scarcinality</a>
+  <nav class="site-nav">
+    <a href="/cornerstone">Start</a>
+    <a href="/treatise">Treatise</a>
+    <a href="/theory">Theory</a>
+    <a href="/dispatches">Dispatches</a>
+    <a href="/glossary">Glossary</a>
+    <a href="/curiosities" aria-current="page">Curiosities</a>
+    <a href="/about">About</a>
+  </nav>
+</header>
+
+<div class="map-header">
+  <h1>The Same Curve, Everywhere</h1>
+  <span class="source-badge">AMECO 24 Nov 2026 &middot; adjusted wage share &middot; 24 countries &middot; actuals to 2025</span>
+</div>
+<div class="curio-switch">
+  <a href="/health-outcomes" class="g-health g-first">Health</a>
+  <a href="/disease-map" class="g-health">Disease</a>
+  <a href="/denial-rates" class="g-health">Denials</a>
+  <a href="/beef-price-chart" class="g-comm g-first">Beef Price</a>
+  <a href="/crop-map" class="g-comm">Crops</a>
+  <a href="/mine-map" class="g-comm">Mining</a>
+  <a href="/profits-bankruptcies" class="g-comm">Profits &amp; Failures</a>
+  <a href="/wage-share-world" class="g-comm" aria-current="page">Wage Share</a>
+  <a href="/farm-payment-covers" class="g-comm">Farm Payment</a>
+  <a href="/energy-mix" class="g-energy g-first">Energy Mix</a>
+  <a href="/oil-cost-map" class="g-energy">Oil Cost</a>
+  <a href="/oil-timeline" class="g-energy">Oil Timeline</a>
+  <a href="/rig-brent-chart" class="g-energy">Rigs &amp; Brent</a>
+  <a href="/oil-map" class="g-energy">Oil</a>
+  <a href="/education-outcomes" class="g-pol g-first">Education</a>
+  <a href="/international-students" class="g-pol">Intl Students</a>
+  <a href="/immigration-fiscal" class="g-pol">Immigration</a>
+  <a href="/economy-party-chart" class="g-pol">Economy &amp; Party</a>
+  <a href="/fiscal-map" class="g-pol">Federal Budget</a>
+  <a href="/vote-weight" class="g-pol">Vote Weight</a>
+  <a href="/political-spectrum" class="g-pol">Politics</a>
+  <a href="/corruption-gauges" class="g-pol">Corruption</a>
+  <a href="/unreported-economy" class="g-pol">Unreported</a>
+  <button onclick="var b=this;navigator.clipboard.writeText('https://www.scarcinality.com'+window.location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')).then(function(){b.textContent='Copied!';setTimeout(function(){b.textContent='Share';},2000)})" style="font-family:'IBM Plex Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:.28rem .6rem;border:1px solid #ddd3c2;border-radius:2px;color:#8a8073;background:none;cursor:pointer;flex-shrink:0;margin-left:auto;">Share</button>
+</div>
+
+<div class="chart-wrap">
+  <p class="sub">Labor's share of national income, country by country, from the first year each one reports to the last year of actual data. The hollow dot on each line is that country's own peak. Every one of the 24 is below it. The United States is marked in red.</p>
+
+  <div class="ctl">
+    <div class="ctl-grp"><span class="ctl-lab">Sort</span>
+      <button type="button" data-sort="level" aria-pressed="true">Level today</button>
+      <button type="button" data-sort="fall">Fall from peak</button>
+      <button type="button" data-sort="peak">Year of peak</button>
+      <button type="button" data-sort="name">Name</button>
+    </div>
+    <div class="ctl-grp"><span class="ctl-lab">Panel scale</span>
+      <button type="button" data-scale="shared" aria-pressed="true">Shared</button>
+      <button type="button" data-scale="own">Each to its own</button>
+    </div>
+  </div>
+
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><clipPath id="pclip"><rect x="7" y="30" width="187" height="90"/></clipPath></defs></svg>
+  <div id="grid"></div>
+  <p class="keyrow">
+    <span><span class="kd" style="background:#f6f2e9;border:1.4px solid #8a8073;"></span>peak</span>
+    <span><span class="kd" style="background:#2f5670;"></span>latest reading</span>
+    <span>The shared scale runs 40 to 75 percent so the panels can be read against each other. Four countries travel outside it and say so on the panel: Portugal and Greece above, Norway and Ireland below. Switch to "each to its own" to read one country closely, at the cost of comparing levels between them.</span>
+  </p>
+
+  <p class="sec-head">Peak to latest, every country</p>
+  <div id="db"><svg id="db-svg" viewBox="0 0 900 612" role="img" aria-label="For each of 24 countries, a horizontal line from its peak adjusted wage share to its latest reading, with a hollow dot at the peak and a solid dot at the latest value. Every country sits below its peak. Switzerland is highest today at 62.9 percent and Ireland lowest at 31.8 percent."></svg></div>
+
+  <div class="statgrid">
+    <div><p class="sv">24 of 24</p><p class="sl">Countries whose labor share sits below its own historical peak. There are no exceptions.</p></div>
+    <div><p class="sv">16 of 24</p><p class="sl">That peaked between 1970 and 1981. Fourteen peaked during the 1970s alone.</p></div>
+    <div><p class="sv">12.0 pts</p><p class="sl">Average distance from peak to latest reading, in percentage points of GDP.</p></div>
+    <div><p class="sv">2</p><p class="sl">Countries whose most recent year is also their lowest on record: the United States and Japan.</p></div>
+  </div>
+
+  <div class="prose-note">
+    <p><strong>What this measures.</strong> The adjusted wage share is compensation of employees as a share of GDP at current prices, with one correction. It adds an imputed wage for the self employed, counted at the average employee rate. Without that, a country full of sole traders looks like a country with hardly any workers, and the series tracks business structure instead of bargaining. The European Commission publishes it for 52 economies in the AMECO database, which is the only reason a comparison like this is possible. The 24 here are the long established high income democracies with usable history. Each series runs to that country's last actual year, 2025 for most, 2024 for Canada and Australia, 2023 for Korea and New Zealand. AMECO's 2026 to 2028 projections are excluded.</p>
+
+    <p><strong>This is not the number in the American national accounts.</strong> The Bureau of Economic Analysis publishes employee compensation as a share of gross domestic income, which was 49.58 percent in the third quarter of 2026. AMECO puts the American wage share at 54.0 percent for 2025. Both are correct. The gap is the self employment adjustment plus a different denominator. What matters is that the two agree on the shape: both put the American peak in 1970, and both have the most recent reading at the lowest point in the record. Use AMECO to compare countries, use BEA to read America against itself, and never mix the two inside one sentence.</p>
+
+    <p><strong>The shape is nearly universal and the timing is uncanny.</strong> Fourteen of these countries reached their labor share peak during the 1970s, and two more by 1981. Germany, Switzerland, Korea and New Zealand are the only ones that peaked later, and all four have series that begin after 1980 or just before, so even those exceptions may be an artifact of when the data starts. Whatever happened, happened almost everywhere at almost the same time, to economies with very different labor laws, union densities, welfare states and currencies.</p>
+
+    <p><strong>The divergence is at the end, not the beginning.</strong> Seventeen of the 24 have a lower wage share than five years ago, so the recent direction is widely shared as well. But most of them bottomed out and turned back up. Germany and Austria troughed in 2007 and have recovered about five points. Norway, Australia, the Netherlands, Canada and Denmark all troughed in 2022. Portugal troughed in 2016, Spain in 2017, the United Kingdom back in 1996. Only two countries have their latest year as the lowest reading in their whole series, which is to say only two are still setting records on the way down. They are the United States and Japan.</p>
+
+    <p><strong>Three readings that need an asterisk.</strong> Ireland's 31.8 percent is not a fact about Irish workers. Multinationals book intellectual property and profit in Ireland that corresponds to activity elsewhere, which inflates Irish GDP and shrinks every ratio using it as a denominator. Portugal's 88.4 percent in 1975 is real, but it belongs to the year after the revolution, when wages were raised by decree while output collapsed. Norway's swings track the oil price rather than its workers, because petroleum rent lands on the non wage side of the accounts. Read all three as measurement before reading them as policy.</p>
+
+    <p><strong>What this cannot tell you.</strong> A share is a ratio, and ratios move for two reasons. A falling wage share is consistent with pay growing slower than output, which is what most people mean by it. It is equally consistent with output growing quickly for reasons that have nothing to do with bargaining: a commodity boom, a property boom, or a change in what gets counted inside the border. The chart establishes that something moved the same way almost everywhere beginning in the 1970s. It does not establish what, and anyone whose explanation fits in one sentence is selling something. The companion dispatch, <a href="/dispatch-charged-twice">Charged Twice</a>, works the American case in detail, including the accounting identity that makes a falling labor share and a record profit share two descriptions of a single event.</p>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="tagline">Scarcinality: a theory of which shortage is real.</p>
+    <p>Built on Fisher, Keynes, and Minsky.</p>
+    <p class="follow"><a class="fb-follow" href="https://www.facebook.com/share/18FwXSExnf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.891.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>Follow on Facebook</a></p>
+  </div>
+</footer>
+
+<script>
+var C=[{"n":"Switzerland","i":"CH","y0":1991,"v":[63.63,64.27,64.25,63.09,63.74,63.74,63.91,63.48,63.4,62.21,63.85,65.27,64.5,62.89,62.11,60.77,60.28,60.66,62.62,61.04,62.22,62.85,63.2,62.88,63.57,63.4,63.57,62.36,63.21,64.01,61.94,61.52,62.67,63.23,62.93],"pk":65.3,"pky":2002,"lo":60.3,"loy":2007,"now":62.9,"ly":2025},{"n":"Korea","i":"KR","y0":2004,"v":[65.25,65.82,65.95,64.65,64.22,62.79,60.21,60.78,61.2,61.17,61.61,61.1,60.56,60.08,60.82,62.58,63.36,61.43,62.06,62.37],"pk":66.0,"pky":2006,"lo":60.1,"loy":2017,"now":62.4,"ly":2023},{"n":"Belgium","i":"BE","y0":1960,"v":[55.87,54.72,55.67,56.04,55.36,55.63,56.45,56.39,55.97,55.52,55.39,57.52,59.27,59.93,61.81,63.93,64.72,64.91,65.17,64.85,66.16,66.28,64.89,64.24,63.84,63.22,62.95,62.13,60.42,59.77,60.77,62.53,62.61,63.19,62.36,61.74,61.95,61.47,61.08,61.51,60.47,61.64,62.23,61.62,60.0,59.31,59.21,58.98,60.8,62.09,60.72,60.86,61.54,61.8,61.05,60.11,59.47,59.44,59.27,58.89,60.07,58.75,58.02,58.55,59.05,59.27],"pk":66.3,"pky":1981,"lo":54.7,"loy":1961,"now":59.3,"ly":2025},{"n":"Germany","i":"DE","y0":1991,"v":[59.7,60.48,60.5,59.57,59.9,59.66,58.85,58.48,58.48,59.22,58.38,58.14,58.16,57.26,56.54,55.25,54.16,55.16,57.6,56.58,56.11,57.17,57.37,57.24,57.39,57.45,57.33,58.11,58.76,59.84,57.93,56.7,57.15,58.37,59.16],"pk":60.5,"pky":1993,"lo":54.2,"loy":2007,"now":59.2,"ly":2025},{"n":"France","i":"FR","y0":1960,"v":[61.93,63.26,63.24,63.88,63.51,63.02,62.18,61.78,63.28,62.13,62.33,62.5,62.02,61.68,62.79,65.55,65.6,65.97,65.52,64.94,65.59,65.83,65.48,64.69,63.73,62.82,61.17,60.58,59.02,58.0,58.35,58.41,58.23,58.28,57.25,57.07,56.88,56.25,55.64,55.99,55.78,55.94,56.42,56.5,55.97,55.93,55.65,55.08,55.28,57.07,56.93,56.98,57.73,58.1,58.26,57.81,58.06,58.34,58.19,56.99,57.66,57.41,58.24,57.59,57.73,57.99],"pk":66.0,"pky":1977,"lo":55.1,"loy":2007,"now":58.0,"ly":2025},{"n":"United Kingdom","i":"UK","y0":1960,"v":[64.17,65.01,65.39,64.57,63.9,63.69,63.74,63.04,61.46,60.64,60.59,59.68,60.01,59.68,63.0,66.51,63.58,60.31,59.31,58.48,59.47,58.44,56.57,55.4,55.57,54.88,55.09,53.83,53.82,54.74,55.55,56.08,55.97,54.94,52.69,52.65,51.48,52.88,52.73,54.37,55.14,56.34,55.64,55.9,56.82,56.9,57.28,58.39,57.7,58.8,58.39,57.86,57.4,57.25,56.5,56.65,56.93,56.27,56.5,57.15,60.15,57.45,55.42,55.74,56.15,57.49],"pk":66.5,"pky":1975,"lo":51.5,"loy":1996,"now":57.5,"ly":2025},{"n":"Austria","i":"AT","y0":1960,"v":[64.34,63.93,64.93,64.62,64.43,64.26,63.85,64.6,63.73,63.15,61.0,62.22,60.85,61.82,62.44,66.01,65.47,64.71,66.62,64.38,64.34,64.68,62.78,60.97,60.96,60.9,60.99,60.82,60.13,59.51,59.54,59.94,60.48,60.93,60.4,59.58,58.76,57.68,57.51,57.22,56.48,55.89,55.55,55.52,54.64,53.76,53.5,52.85,53.97,55.39,54.91,54.33,54.82,55.42,55.42,54.86,54.7,54.7,54.86,55.24,57.51,56.54,55.03,55.58,57.31,57.41],"pk":66.6,"pky":1978,"lo":52.9,"loy":2007,"now":57.4,"ly":2025},{"n":"Netherlands","i":"NL","y0":1960,"v":[58.13,60.01,60.74,62.07,62.54,63.07,64.84,64.36,63.64,64.66,65.81,66.58,66.73,67.51,67.12,70.24,68.43,69.02,69.06,69.51,68.69,66.74,66.82,65.64,62.6,62.78,63.54,65.15,64.08,62.27,62.28,62.51,63.56,63.76,62.35,61.28,60.66,59.68,59.26,59.47,59.3,58.29,58.75,58.89,58.11,56.84,55.46,55.38,55.99,58.78,57.61,58.03,58.83,58.53,58.3,56.94,57.22,56.65,56.73,56.73,59.73,57.18,54.87,56.01,56.77,57.19],"pk":70.2,"pky":1975,"lo":54.9,"loy":2022,"now":57.2,"ly":2025},{"n":"Portugal","i":"PT","y0":1960,"v":[64.15,66.89,63.12,66.78,67.52,65.02,67.57,69.37,69.55,72.09,73.24,72.1,71.55,71.24,78.71,88.43,86.98,81.0,75.35,70.09,67.32,68.69,68.73,63.29,58.49,58.32,56.26,56.53,54.77,55.94,55.52,58.07,60.33,60.64,58.27,59.0,60.07,60.08,60.08,59.73,60.25,60.4,59.81,59.64,58.67,58.72,57.25,56.12,56.63,57.6,56.76,55.8,54.32,53.92,52.95,52.01,51.51,51.8,52.78,53.53,57.0,56.83,55.23,55.58,56.33,57.0],"pk":88.4,"pky":1975,"lo":51.5,"loy":2016,"now":57.0,"ly":2025},{"n":"Spain","i":"ES","y0":1960,"v":[61.3,60.9,61.22,63.16,63.91,64.01,65.45,66.82,64.94,63.95,63.75,64.51,64.92,64.99,64.81,66.51,67.47,66.93,67.05,67.05,66.34,66.61,65.3,65.04,62.14,60.4,59.11,59.29,59.23,58.8,60.32,61.24,62.36,62.86,60.99,59.77,59.29,59.54,59.46,59.11,58.83,57.72,57.26,56.32,56.01,55.47,55.21,55.31,57.28,57.86,57.3,56.35,55.01,54.26,54.23,53.96,53.33,52.91,53.08,54.48,58.27,57.25,55.84,55.66,55.65,56.39],"pk":67.5,"pky":1976,"lo":52.9,"loy":2017,"now":56.4,"ly":2025},{"n":"Iceland","i":"IS","y0":1970,"v":[58.51,59.36,57.13,56.66,58.56,54.52,52.26,53.25,54.56,55.34,54.13,53.56,53.56,48.51,47.79,51.25,51.18,57.78,58.4,53.85,53.05,56.43,56.51,53.68,52.76,54.64,54.59,53.34,55.28,57.6,58.71,56.83,57.01,56.92,56.52,57.71,59.21,58.91,53.08,47.98,48.49,50.66,51.57,52.44,52.56,52.56,53.76,56.03,57.61,56.13,56.2,55.2,54.12,55.04,55.95,55.6],"pk":59.4,"pky":1971,"lo":47.8,"loy":1984,"now":55.6,"ly":2025},{"n":"New Zealand","i":"NZ","y0":1986,"v":[55.52,55.08,54.06,52.91,52.42,51.93,51.65,50.12,50.33,49.98,50.68,50.8,50.86,49.2,47.91,47.72,48.57,48.84,49.67,51.24,51.62,51.52,53.22,52.76,52.05,52.02,52.37,50.15,50.72,50.54,51.92,51.9,52.19,52.94,54.82,55.26,54.32,55.09],"pk":55.5,"pky":1986,"lo":47.7,"loy":2001,"now":55.1,"ly":2023},{"n":"Canada","i":"CA","y0":1960,"v":[61.87,62.57,61.65,60.96,60.47,60.28,60.02,61.45,60.57,61.29,59.94,60.09,59.97,58.4,58.25,60.2,60.2,60.31,59.31,58.46,58.59,58.91,59.96,58.14,57.19,57.11,57.57,57.32,57.55,57.92,59.01,60.39,60.62,59.72,57.93,56.86,56.75,57.03,58.11,56.93,55.92,55.83,55.61,55.01,54.41,54.0,54.45,54.84,54.54,57.13,55.43,54.75,55.46,55.45,54.79,56.43,55.4,54.54,55.01,55.35,56.64,54.27,52.32,53.72,54.23],"pk":62.6,"pky":1961,"lo":52.3,"loy":2022,"now":54.2,"ly":2024},{"n":"Finland","i":"FI","y0":1960,"v":[66.63,64.63,65.67,67.27,68.57,68.74,69.45,68.18,65.11,62.2,62.25,64.59,64.04,63.2,62.4,67.44,68.46,66.7,63.25,62.09,63.15,64.66,63.46,62.47,61.81,62.9,62.44,62.9,60.7,60.41,62.3,65.51,63.93,59.98,57.53,56.17,56.48,54.59,53.61,53.69,52.91,52.52,52.66,52.73,52.43,53.05,53.18,51.84,53.2,56.59,55.84,55.83,56.82,56.31,55.9,55.48,54.91,52.76,53.1,53.31,52.85,53.48,53.14,53.98,53.78,54.22],"pk":69.4,"pky":1966,"lo":51.8,"loy":2007,"now":54.2,"ly":2025},{"n":"Japan","i":"JP","y0":1980,"v":[69.53,69.23,69.02,68.81,67.42,64.9,64.31,64.1,62.76,61.95,61.39,62.01,62.02,62.35,62.71,62.64,61.5,62.3,62.37,62.03,60.6,59.89,58.34,57.92,57.71,58.26,58.29,57.91,58.87,59.51,57.39,58.33,57.65,56.86,56.21,54.39,54.54,54.38,55.71,56.28,57.27,56.56,56.87,54.74,54.81,54.2],"pk":69.5,"pky":1980,"lo":54.2,"loy":2025,"now":54.2,"ly":2025},{"n":"United States","i":"US","y0":1960,"v":[62.86,62.36,61.82,61.48,61.18,60.5,60.69,61.34,61.58,62.6,63.2,62.14,62.14,61.85,62.38,61.09,60.63,60.68,60.7,60.99,61.72,60.76,61.7,60.46,59.81,59.8,60.27,60.9,61.18,60.44,60.83,61.03,61.07,60.6,59.78,59.65,59.32,59.42,60.39,60.39,61.36,61.35,60.31,59.73,59.26,58.35,58.27,58.47,58.48,57.51,56.48,56.42,56.35,55.85,55.98,56.48,56.45,56.54,56.43,56.43,57.7,56.41,54.9,54.32,54.38,53.99],"pk":63.2,"pky":1970,"lo":54.0,"loy":2025,"now":54.0,"ly":2025},{"n":"Denmark","i":"DK","y0":1960,"v":[57.3,59.13,59.2,58.9,58.2,60.05,60.58,60.91,60.44,59.96,60.88,61.97,59.97,59.51,62.39,62.69,61.62,61.37,60.76,60.56,61.57,60.41,59.65,58.95,57.3,56.79,56.84,58.74,59.28,58.29,57.95,57.51,57.16,57.17,54.86,54.74,54.79,54.43,55.41,55.5,53.97,54.77,55.29,55.64,54.41,54.09,54.01,55.45,56.21,58.56,56.34,55.99,55.26,54.93,54.81,55.15,54.89,54.36,54.83,55.13,55.35,53.18,51.19,54.63,53.54,53.54],"pk":62.7,"pky":1975,"lo":51.2,"loy":2022,"now":53.5,"ly":2025},{"n":"Australia","i":"AU","y0":1960,"v":[56.91,58.09,56.86,56.16,57.93,59.41,57.97,58.28,57.23,56.88,59.66,60.32,60.26,60.73,66.82,66.14,65.23,66.01,62.67,61.75,63.41,63.15,65.08,60.99,60.99,60.43,59.95,57.99,56.95,57.79,58.86,58.71,58.46,58.23,57.71,57.66,58.5,57.64,57.84,57.14,56.84,55.74,55.8,55.08,55.22,54.6,54.48,54.43,52.75,53.08,53.2,53.42,53.42,53.01,53.72,54.42,52.57,52.55,52.1,53.33,52.77,50.73,50.3,51.93,53.09],"pk":66.8,"pky":1974,"lo":50.3,"loy":2022,"now":53.1,"ly":2024},{"n":"Luxembourg","i":"LU","y0":1960,"v":[49.37,51.33,51.23,51.67,52.16,52.31,52.54,53.06,51.16,47.32,47.46,51.84,51.81,48.39,50.14,61.56,59.35,63.45,61.05,60.13,60.74,61.92,58.94,57.12,55.51,55.14,53.99,55.36,53.0,52.07,52.62,52.16,54.05,52.68,52.3,52.4,52.48,51.35,51.8,50.14,49.8,52.29,53.36,52.56,51.86,51.67,49.5,48.86,49.42,51.89,49.58,50.72,50.13,49.85,49.43,49.28,49.23,50.77,52.42,53.33,53.09,50.79,52.18,53.45,51.71,52.25],"pk":63.4,"pky":1977,"lo":47.3,"loy":1969,"now":52.2,"ly":2025},{"n":"Italy","i":"IT","y0":1960,"v":[68.23,65.57,65.31,66.77,67.27,66.17,64.34,63.51,62.74,61.3,62.69,65.22,65.07,64.68,63.93,67.19,65.71,65.78,65.21,64.65,64.03,65.19,64.4,64.16,62.68,61.94,60.52,59.8,58.83,58.48,59.0,59.18,58.79,57.69,55.76,53.79,54.39,54.5,52.16,52.18,51.42,51.4,51.61,52.18,52.12,52.24,52.34,52.11,52.96,54.3,54.18,53.56,53.53,53.38,53.05,53.07,52.67,52.34,52.73,52.97,53.81,52.57,51.13,50.01,50.86,51.69],"pk":68.2,"pky":1960,"lo":50.0,"loy":2023,"now":51.7,"ly":2025},{"n":"Sweden","i":"SE","y0":1960,"v":[52.75,53.02,54.1,54.69,53.94,53.76,54.31,54.05,54.94,54.77,53.85,54.16,53.83,51.83,52.75,53.59,55.97,57.71,57.73,56.59,56.0,55.52,54.34,52.14,50.77,51.17,50.73,50.51,50.09,50.8,52.39,51.28,51.62,50.34,49.69,47.86,49.35,49.31,46.95,47.3,48.93,50.13,49.81,49.49,49.06,48.92,48.27,49.02,50.08,51.2,49.5,50.07,51.8,52.2,51.97,50.72,50.99,51.23,51.83,51.1,51.78,50.88,50.05,50.5,50.36,49.38],"pk":57.7,"pky":1978,"lo":47.0,"loy":1998,"now":49.4,"ly":2025},{"n":"Greece","i":"GR","y0":1960,"v":[75.58,69.38,69.72,65.46,64.71,62.54,62.51,62.64,62.47,59.3,57.0,55.62,54.37,49.27,51.21,51.25,51.37,53.94,54.63,54.35,53.1,56.61,56.76,58.12,56.34,57.28,53.89,53.18,53.35,55.48,54.93,50.4,49.33,48.5,48.34,49.17,48.9,50.14,50.9,51.03,50.83,49.7,52.04,51.83,51.02,53.7,51.88,51.57,51.85,54.1,54.36,55.23,55.83,53.14,53.23,51.54,51.61,51.01,50.59,50.32,53.94,52.29,49.23,47.85,48.59,48.82],"pk":75.6,"pky":1960,"lo":47.8,"loy":2023,"now":48.8,"ly":2025},{"n":"Norway","i":"NO","y0":1960,"v":[57.6,57.19,59.22,59.43,58.35,57.92,58.96,60.3,60.86,60.19,57.55,59.15,59.3,58.71,58.06,60.1,61.01,61.04,60.66,57.39,54.41,53.52,53.81,52.32,50.63,50.4,54.85,56.29,57.16,54.23,52.93,52.51,52.92,51.4,51.33,50.52,49.22,49.28,53.1,51.86,45.82,46.72,48.88,48.31,45.82,43.31,42.17,43.6,42.87,47.24,45.52,44.75,44.89,45.64,46.26,47.9,48.88,47.2,46.01,48.06,50.04,42.65,34.87,41.83,43.72,44.8],"pk":61.0,"pky":1977,"lo":34.9,"loy":2022,"now":44.8,"ly":2025},{"n":"Ireland","i":"IE","y0":1960,"v":[67.34,67.6,68.17,67.04,67.28,66.43,68.22,67.05,65.9,65.19,66.79,66.77,64.2,64.11,69.34,69.83,67.5,64.41,64.28,67.23,69.51,67.05,65.0,65.02,63.66,62.34,62.21,61.64,61.18,58.24,59.01,59.25,60.31,59.78,58.56,55.57,54.62,52.34,50.31,48.75,47.02,46.51,44.55,45.18,45.83,46.52,46.74,48.39,52.53,53.25,50.35,49.67,49.2,48.35,45.73,35.64,37.38,35.45,34.56,34.15,32.72,31.01,29.62,32.05,32.53,31.77],"pk":69.8,"pky":1975,"lo":29.6,"loy":2022,"now":31.8,"ly":2025}];
+</script>
+<script>
+(function () {
+  var US = 'US';
+  var sortMode = 'level', scaleMode = 'shared';
+  var GLO = 28, GHI = 90;
+
+  function order(list) {
+    var a = list.slice();
+    if (sortMode === 'level') a.sort(function (x, y) { return y.now - x.now; });
+    else if (sortMode === 'fall') a.sort(function (x, y) { return (x.now - x.pk) - (y.now - y.pk); });
+    else if (sortMode === 'peak') a.sort(function (x, y) { return x.pky - y.pky || y.now - x.now; });
+    else a.sort(function (x, y) { return x.n < y.n ? -1 : 1; });
+    return a;
+  }
+
+  function panel(c) {
+    var L = 7, R = 194, T = 30, B = 120, H = 140;
+    var lo, hi, clipped = false;
+    var mn = Math.min.apply(null, c.v), mx = Math.max.apply(null, c.v);
+    if (scaleMode === 'shared') {
+      lo = 40; hi = 75;
+      clipped = (mn < lo || mx > hi);
+    } else {
+      var pad = Math.max(1.5, (mx - mn) * 0.12);
+      lo = mn - pad; hi = mx + pad;
+    }
+    var y1 = c.y0, y2 = c.ly, span = y2 - y1;
+    function X(i) { return L + (R - L) * (i / span); }
+    function Y(v) { return B - (v - lo) * (B - T) / (hi - lo); }
+    function inr(v) { return v >= lo && v <= hi; }
+    var isUS = c.i === US;
+    var stroke = isUS ? '#8a3324' : '#2f5670';
+    var o = [];
+    o.push('<svg viewBox="0 0 200 140" class="sm' + (isUS ? ' sm-us' : '') +
+      '" role="img" aria-label="' + c.n + ': adjusted wage share from ' + y1 + ' to ' + y2 +
+      '. Peak ' + c.pk + ' percent in ' + c.pky + ', latest ' + c.now + ' percent in ' + y2 + '.">');
+    o.push('<rect x="0" y="0" width="200" height="' + H + '" fill="' + (isUS ? '#f2e4e0' : '#f6f2e9') + '"/>');
+    var marks = scaleMode === 'shared' ? [45, 50, 55, 60, 65, 70] : [];
+    marks.forEach(function (g) {
+      var y = Y(g);
+      o.push('<line x1="' + L + '" y1="' + y.toFixed(1) + '" x2="' + R + '" y2="' + y.toFixed(1) +
+        '" stroke="' + (g === 50 ? '#d6cab6' : '#e9e1d2') + '" stroke-width="1" fill="none"/>');
+    });
+    var d = 'M ' + c.v.map(function (v, i) { return X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' L ');
+    o.push('<path d="' + d + '" fill="none" stroke="' + stroke + '" stroke-width="' + (isUS ? 2.2 : 1.7) +
+      '" stroke-linejoin="round" clip-path="url(#pclip)"/>');
+    if (inr(c.pk)) o.push('<circle cx="' + X(c.pky - y1).toFixed(1) + '" cy="' + Y(c.pk).toFixed(1) +
+      '" r="3" fill="#f6f2e9" stroke="#8a8073" stroke-width="1.3"/>');
+    if (inr(c.now)) o.push('<circle cx="' + X(span).toFixed(1) + '" cy="' + Y(c.now).toFixed(1) +
+      '" r="3" fill="' + stroke + '"/>');
+    o.push('<text x="' + L + '" y="11" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="' +
+      (isUS ? '#8a3324' : '#211d18') + '">' + c.n + '</text>');
+    o.push('<text x="' + R + '" y="11" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="' +
+      stroke + '">' + c.now.toFixed(1) + '%</text>');
+    o.push('<text x="' + L + '" y="21" font-family="IBM Plex Mono, monospace" font-size="8" fill="#8a8073">peak ' +
+      c.pk.toFixed(1) + '% in ' + c.pky + '</text>');
+    o.push('<text x="' + R + '" y="21" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="' +
+      ((c.now - c.pk) <= -20 ? '#8a3324' : '#8a8073') + '">' + (c.now - c.pk).toFixed(1) + ' pts</text>');
+    o.push('<text x="' + L + '" y="' + (H - 4) + '" font-family="IBM Plex Mono, monospace" font-size="8" fill="#8a8073">' + y1 + '</text>');
+    if (clipped) o.push('<text x="100" y="' + (H - 4) +
+      '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" fill="#8a3324">line leaves panel</text>');
+    o.push('<text x="' + R + '" y="' + (H - 4) + '" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="8" fill="#8a8073">' + y2 + '</text>');
+    o.push('</svg>');
+    return o.join('');
+  }
+
+  function grid() {
+    document.getElementById('grid').innerHTML =
+      order(C).map(function (c) { return '<div class="cell">' + panel(c) + '</div>'; }).join('');
+  }
+
+  function dumbbell() {
+    var list = order(C), n = list.length;
+    var RH = 23, TOP = 34, LW = 136, W = 900, H = TOP + n * RH + 26;
+    var X0 = LW, X1 = W - 54, LO = 28, HI = 90;
+    function X(v) { return X0 + (v - LO) * (X1 - X0) / (HI - LO); }
+    var o = ['<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#f6f2e9"/>'];
+    for (var g = 30; g <= 90; g += 10) {
+      o.push('<line x1="' + X(g).toFixed(1) + '" y1="' + (TOP - 12) + '" x2="' + X(g).toFixed(1) + '" y2="' + (TOP + n * RH - 6) +
+        '" stroke="#e4dbcb" stroke-width="1" fill="none"/>');
+      o.push('<text x="' + X(g).toFixed(1) + '" y="' + (TOP - 18) + '" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#8a8073">' + g + '%</text>');
+    }
+    list.forEach(function (c, i) {
+      var y = TOP + i * RH, isUS = c.i === US;
+      var col = isUS ? '#8a3324' : '#2f5670';
+      if (isUS) o.push('<rect x="4" y="' + (y - 10) + '" width="' + (W - 8) + '" height="' + (RH - 3) + '" fill="#f2e4e0"/>');
+      o.push('<text x="' + (LW - 12) + '" y="' + (y + 3.5) + '" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="' +
+        (isUS ? '600' : '400') + '" fill="' + (isUS ? '#8a3324' : '#211d18') + '">' + c.n + '</text>');
+      o.push('<line x1="' + X(c.now).toFixed(1) + '" y1="' + y + '" x2="' + X(c.pk).toFixed(1) + '" y2="' + y +
+        '" stroke="' + col + '" stroke-width="1.6" opacity="0.4" fill="none"/>');
+      o.push('<circle cx="' + X(c.pk).toFixed(1) + '" cy="' + y + '" r="3.4" fill="#f6f2e9" stroke="#8a8073" stroke-width="1.4"/>');
+      o.push('<circle cx="' + X(c.now).toFixed(1) + '" cy="' + y + '" r="4" fill="' + col + '"/>');
+      o.push('<text x="' + (W - 48) + '" y="' + (y + 3.5) + '" font-family="IBM Plex Mono, monospace" font-size="10" fill="' +
+        col + '">' + c.now.toFixed(1) + '</text>');
+    });
+    document.getElementById('db-svg').innerHTML = o.join('');
+  }
+
+  function draw() { grid(); dumbbell(); }
+
+  document.querySelectorAll('[data-sort]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      sortMode = b.getAttribute('data-sort');
+      document.querySelectorAll('[data-sort]').forEach(function (x) { x.removeAttribute('aria-pressed'); });
+      b.setAttribute('aria-pressed', 'true');
+      draw();
+    });
+  });
+  document.querySelectorAll('[data-scale]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      scaleMode = b.getAttribute('data-scale');
+      document.querySelectorAll('[data-scale]').forEach(function (x) { x.removeAttribute('aria-pressed'); });
+      b.setAttribute('aria-pressed', 'true');
+      grid();
+    });
+  });
+  draw();
+})();
+
+</script>
+<script src="/assets/actions.js" defer></script>
+<script src="/assets/cci-badge.js" defer></script>
+</body>
+</html>
