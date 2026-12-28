@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nobody Got Less &middot; Scarcinality</title>
+<meta name="description" content="In September 2026 the average American on food assistance received 97 cents more than a year earlier. The program's monthly bill fell by a billion dollars. Nobody got less, and five and a half million people got nothing. The Toilet Paper Theory predicted which of those two numbers would move.">
+<meta property="og:image" content="https://www.scarcinality.com/assets/og/dispatch-nobody-got-less.png">
+<meta property="og:image:alt" content="Nobody Got Less. A Scarcinality card.">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Scarcinality">
+<meta property="og:title" content="Nobody Got Less &middot; Scarcinality">
+<meta property="og:description" content="The headcount explains 103 percent of the decline in food assistance. The amount per person pushed the other way. Run the theory's equation on data it never saw and it lands within half a percent.">
+<meta property="og:url" content="https://www.scarcinality.com/dispatch-nobody-got-less">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nobody Got Less &middot; Scarcinality">
+<meta name="twitter:description" content="A government willing to borrow $3.4 trillion removed $12 billion of groceries from five and a half million people. The cut funded nothing. Every national aggregate went up while it happened.">
+<link rel="canonical" href="https://www.scarcinality.com/dispatch-nobody-got-less">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  .stamp{max-width:var(--measure);margin:1.4rem 0 0;padding:.9rem 1.05rem;
+   background:var(--parchment-deep);border-left:3px solid var(--oxblood);
+   font-family:var(--mono);font-size:.78rem;line-height:1.55;color:var(--ink-soft);}
+  .prose h2{font-family:var(--mono);font-weight:600;font-size:.82rem;letter-spacing:.1em;
+   text-transform:uppercase;color:var(--oxblood);margin:2.6rem 0 .4rem;}
+  .lead::first-letter{font-size:3.1rem;line-height:.8;float:left;padding:.06em .12em .02em 0;
+   color:var(--oxblood);font-weight:600;}
+  .pull{max-width:var(--measure);margin:2rem 0;padding:.2rem 0 .2rem 1.4rem;
+   border-left:3px solid var(--oxblood);font-style:italic;font-size:1.28rem;color:var(--ink);line-height:1.5;}
+  .formula{max-width:var(--measure);margin:1.4rem 0;padding:1rem 1.15rem;background:var(--parchment-deep);
+   border-left:3px solid var(--oxblood);font-family:var(--mono);font-size:.84rem;line-height:1.7;color:var(--ink);}
+  .fig{max-width:var(--measure);margin:1.8rem 0 .4rem;}
+  .fig svg{width:100%;height:auto;display:block;}
+  .fig figcaption{font-family:var(--mono);font-size:.67rem;color:var(--ink-faint);margin-top:.6rem;line-height:1.5;}
+  .ledger-wrap{max-width:64rem;margin:1rem 0 0;overflow-x:auto;}
+  table.ledger{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.76rem;}
+  table.ledger th,table.ledger td{text-align:left;vertical-align:top;padding:.58rem .65rem;
+   border-bottom:1px solid var(--rule);}
+  table.ledger thead th{color:var(--oxblood);letter-spacing:.06em;text-transform:uppercase;
+   font-size:.66rem;border-bottom:1.5px solid var(--oxblood);}
+  table.ledger td.k{font-family:var(--serif);font-size:.98rem;font-weight:600;min-width:9rem;}
+  table.ledger td.r{font-family:var(--serif);font-size:.92rem;line-height:1.4;min-width:13rem;}
+  .num{font-family:var(--mono);color:var(--oxblood);font-weight:600;white-space:nowrap;}
+  .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1px;
+   background:var(--rule);border:1px solid var(--rule);margin:1.8rem 0;max-width:64rem;}
+  .statgrid div{background:var(--parchment);padding:.9rem 1rem;}
+  .statgrid .sv{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.1;}
+  .statgrid .sl{font-family:var(--mono);font-size:.64rem;color:var(--ink-soft);line-height:1.5;margin-top:.2rem;}
+  @media(max-width:640px){ body{font-size:19px;} .statgrid .sv{font-size:1.3rem;} }
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J3FY40KFSG"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-J3FY40KFSG');</script>
+</head>
+<body>
+<a class="site-note" href="https://vinboo.com/demo?from=partner" rel="sponsored noopener">
+  <span class="site-note-label">Sponsor</span>
+  <strong>Vinboo</strong>
+  <span class="site-note-text">Show photos or a PowerPoint on any screen with a browser, no app, no upload.</span>
+  <span class="site-note-go">See it live &rarr;</span>
+</a>
+
+<header class="site-header">
+  <a class="brand" href="/">Scarcinality</a>
+  <nav class="site-nav">
+    <a href="/cornerstone">Start</a><a href="/treatise">Treatise</a><a href="/theory">Theory</a>
+    <a href="/dispatches" aria-current="page">Dispatches</a><a href="/glossary">Glossary</a>
+    <a href="/curiosities">Curiosities</a><a href="/about">About</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="post-head">
+    <p class="post-meta">Dispatch &middot; Live policy &middot; as of 27 December 2026</p>
+    <h1>Nobody Got Less</h1>
+    <p class="dek">In September 2026 the average American receiving food assistance got $187.81 for the month. A year earlier the figure was $186.84. Nobody got a smaller check. That same month the program paid out a billion dollars less than it had a year before. Both of those are true, and the space between them is the argument.</p>
+    <button class="share-btn" onclick="var b=this;navigator.clipboard.writeText('https://www.scarcinality.com'+window.location.pathname.replace(/index\.html$/,'').replace(/\.html$/,'')).then(function(){b.textContent='Link copied!';b.classList.add('copied');setTimeout(function(){b.textContent='Share this dispatch';b.classList.remove('copied');},2000)})">Share this dispatch</button>
+  </div>
+
+  <p class="stamp">A test of <a href="/dispatch-toilet-paper-theory">the Toilet Paper Theory</a> against data it never saw, and an answer to a direct question: do the people who depend on social assistance suffer because the top 0.1 percent keep getting richer? Three claims: the theory's own equation predicts the 2026 outcome to within half a percent, the theory's sharpest prediction fails on this law and is reported failing, and the cut that produced all of it funded nothing. Conditional, falsifiable, not policy advice.</p>
+
+  <article class="prose">
+  <p class="lead">Two numbers, both published by the Department of Agriculture on 11 December 2026.</p>
+
+  <p>In September 2025 the average American receiving food assistance got $186.84 for the month. In September 2026 the same person got $187.81.</p>
+
+  <p>It went up. Ninety seven cents.</p>
+
+  <p>Now the second number. In September 2025 the program paid out $7.70 billion. In September 2026 it paid $6.69 billion.</p>
+
+  <p>A billion dollars less, in a single month. And not one recipient got a smaller check.</p>
+
+  <p>Those two facts look like they cannot both be true. They are both true. The space between them is the whole argument.</p>
+
+  <h2>Where the billion went</h2>
+
+  <p>In September 2025 the program served 41,211,631 people. In September 2026 it served 35,615,259.</p>
+
+  <p>Five million, five hundred and ninety six thousand fewer.</p>
+
+  <p>You can split the missing billion into its two causes. Hold the benefit steady and let the headcount fall, and you lose $1.046 billion. Hold the headcount steady and let the benefit move, and you gain $35 million.</p>
+
+  <p>So the headcount explains 103 percent of the decline. The amount per person pushed the other way.</p>
+
+  <p class="pull">Nobody was given less. Five and a half million people were given nothing.</p>
+
+  <p>That is not a technicality. It decides what kind of event this was, and the two possibilities behave very differently in an economy.</p>
+
+  <h2>The theory wrote this down first</h2>
+
+  <p>This site published something called <a href="/dispatch-toilet-paper-theory">the Toilet Paper Theory</a>. The argument was about a ceiling. There is an amount of toilet paper a person uses. There is an amount of food a person eats. Past that point more money buys a nicer version, not more of it.</p>
+
+  <p>It ended with an equation, written out longhand, because it is not really an equation. It is a claim about what drives demand for basic goods.</p>
+
+  <div class="formula">Demand for basics = (how many people can afford them)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&times; (about the same amount each)</div>
+
+  <p>It is not total income multiplied by anything. That was the point.</p>
+
+  <p>The theory was written before any of this data existed. So the equation can be run against numbers it never saw.</p>
+
+  <p>Take the September 2026 headcount. Multiply it by the September 2025 amount. That is the whole formula.</p>
+
+  <p>35,615,259 times $186.84 is $6.654 billion. The program actually paid $6.689 billion.</p>
+
+  <p>It is off by half of one percent.</p>
+
+  <p>Be careful about what that shows. It is not a forecast. The formula lands close because the amount per person barely moved, which is the easy half, though it is also the half the theory predicted. The hard half is the headcount, and the formula does not predict it at all. It only insists that the headcount is where the action will be.</p>
+
+  <p>On that it was right.</p>
+
+  <figure class="fig">
+    <svg viewBox="0 0 720 330" role="img" aria-label="Line chart, September 2025 to September 2026, both series set to 100 in September 2025. The average monthly SNAP benefit per person stays flat, moving between 99.3 and 103.0 and ending at 100.5. The number of people receiving SNAP slides every month without exception, from 100 to 86.4. The two lines separate immediately and never reconverge.">
+    <rect x="0" y="0" width="720" height="330" fill="#f6f2e9"/>
+    <line x1="62" y1="257.4" x2="694" y2="257.4" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+    <text x="53" y="261.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a8073">85</text>
+    <line x1="62" y1="204.2" x2="694" y2="204.2" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+    <text x="53" y="207.8" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a8073">90</text>
+    <line x1="62" y1="151.0" x2="694" y2="151.0" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+    <text x="53" y="154.6" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a8073">95</text>
+    <line x1="62" y1="97.8" x2="694" y2="97.8" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+    <text x="53" y="101.4" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a8073">100</text>
+    <line x1="62" y1="44.6" x2="694" y2="44.6" stroke="#ddd3c2" stroke-width="1" fill="none"/>
+    <text x="53" y="48.2" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a8073">105</text>
+    <line x1="62" y1="97.8" x2="694" y2="97.8" stroke="#8a8073" stroke-width="1.2" stroke-dasharray="4 3" fill="none"/>
+    <text x="62" y="288" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c5247">Sep 2025</text>
+    <text x="167" y="288" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8a8073">Nov</text>
+    <text x="273" y="288" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c5247">Jan 2026</text>
+    <text x="378" y="288" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8a8073">Mar</text>
+    <text x="483" y="288" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8a8073">May</text>
+    <text x="589" y="288" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8a8073">Jul</text>
+    <text x="694" y="288" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c5247">Sep 2026</text>
+    <path d="M 62.0 97.8 L 114.7 67.5 L 167.3 68.9 L 220.0 65.5 L 272.7 87.3 L 325.3 88.1 L 378.0 92.7 L 430.7 94.8 L 483.3 99.8 L 536.0 105.4 L 588.7 99.1 L 641.3 100.7 L 694.0 92.3" fill="none" stroke="#2f5670" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 62.0 97.8 L 114.7 111.8 L 167.3 129.1 L 220.0 149.5 L 272.7 164.8 L 325.3 182.1 L 378.0 192.8 L 430.7 203.7 L 483.3 213.6 L 536.0 218.9 L 588.7 229.5 L 641.3 235.2 L 694.0 242.3" fill="none" stroke="#8a3324" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="62.0" cy="97.8" r="3.2" fill="#2f5670"/>
+    <circle cx="62.0" cy="97.8" r="3.2" fill="#8a3324"/>
+    <circle cx="694.0" cy="92.3" r="3.2" fill="#2f5670"/>
+    <circle cx="694.0" cy="242.3" r="3.2" fill="#8a3324"/>
+    <text x="686" y="81.3" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#2f5670">benefit per person 100.5</text>
+    <text x="686" y="258.3" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#8a3324">people 86.4</text>
+    <line x1="62" y1="306.5" x2="82" y2="306.5" stroke="#2f5670" stroke-width="2.4" fill="none"/>
+    <text x="88" y="310" font-family="IBM Plex Mono, monospace" font-size="10" fill="#2f5670">average monthly benefit per person</text>
+    <line x1="62" y1="320.5" x2="82" y2="320.5" stroke="#8a3324" stroke-width="2.6" fill="none"/>
+    <text x="88" y="324" font-family="IBM Plex Mono, monospace" font-size="10" fill="#8a3324">people receiving SNAP</text>
+    <text x="694" y="324" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8a8073">September 2025 = 100</text>
+    </svg>
+    <figcaption>Both series set to 100 in September 2025. The benefit per person ends the year at 100.5. The number of people receiving it ends at 86.4, and falls in every single month. Source: USDA Food and Nutrition Administration, national monthly SNAP data, as of 11 December 2026.</figcaption>
+  </figure>
+
+  <h2>A different kind of decline</h2>
+
+  <p>Food assistance has shrunk before, and recently. It is worth seeing how differently.</p>
+
+  <p>Between 2023 and 2024 the rolls fell 13.2 percent. The benefit per person fell too, by 10.3 percent, because the pandemic emergency allotments ended. Both terms moved. Everyone got less and fewer people got it.</p>
+
+  <p>Between 2025 and 2026 the rolls fell 10.6 percent and the benefit per person fell 0.4 percent.</p>
+
+  <p>One term moved. That is a different machine.</p>
+
+  <h2>Follow the dollar</h2>
+
+  <p>The headcount fell because a law changed who counts. The 2025 reconciliation act extended work requirements to adults up to 64. It also removed exemptions that had covered veterans, homeless people and young adults leaving foster care.</p>
+
+  <p>The same law did something else at the same time. The Congressional Budget Office scored both halves, and the Budget Lab at Yale published the table in December.</p>
+
+  <div class="ledger-wrap">
+  <table class="ledger">
+    <thead><tr><th>Income decile</th><th>Average income after transfers and taxes</th><th>Annual change from the law</th><th>As a share of income</th><th>Across 13.4m households</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Lowest</td><td><span class="num">$38,840</span></td><td><span class="num">&minus;$1,210</span></td><td><span class="num">&minus;3.1%</span></td><td><span class="num">&minus;$16.21bn</span></td></tr>
+      <tr><td class="k">Second</td><td><span class="num">$62,460</span></td><td><span class="num">&minus;$390</span></td><td><span class="num">&minus;0.6%</span></td><td><span class="num">&minus;$5.23bn</span></td></tr>
+      <tr><td class="k">Third</td><td><span class="num">$75,730</span></td><td><span class="num">+$20</span></td><td><span class="num">0.0%</span></td><td><span class="num">+$0.27bn</span></td></tr>
+      <tr><td class="k">Fourth</td><td><span class="num">$89,520</span></td><td><span class="num">+$380</span></td><td><span class="num">+0.4%</span></td><td><span class="num">+$5.09bn</span></td></tr>
+      <tr><td class="k">Fifth</td><td><span class="num">$105,480</span></td><td><span class="num">+$800</span></td><td><span class="num">+0.8%</span></td><td><span class="num">+$10.72bn</span></td></tr>
+      <tr><td class="k">Sixth</td><td><span class="num">$122,120</span></td><td><span class="num">+$1,210</span></td><td><span class="num">+1.0%</span></td><td><span class="num">+$16.21bn</span></td></tr>
+      <tr><td class="k">Seventh</td><td><span class="num">$143,670</span></td><td><span class="num">+$1,670</span></td><td><span class="num">+1.2%</span></td><td><span class="num">+$22.38bn</span></td></tr>
+      <tr><td class="k">Eighth</td><td><span class="num">$171,790</span></td><td><span class="num">+$2,210</span></td><td><span class="num">+1.3%</span></td><td><span class="num">+$29.61bn</span></td></tr>
+      <tr><td class="k">Ninth</td><td><span class="num">$218,030</span></td><td><span class="num">+$3,210</span></td><td><span class="num">+1.5%</span></td><td><span class="num">+$43.01bn</span></td></tr>
+      <tr><td class="k">Highest</td><td><span class="num">$517,700</span></td><td><span class="num">+$13,620</span></td><td><span class="num">+2.6%</span></td><td><span class="num">+$182.51bn</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>Read the two ends. The bottom tenth loses 3.1 percent of everything it has. The top tenth gains 2.6 percent of what it has, which is $13,620 a year.</p>
+
+  <p>There are about 134 million American households, so each decile holds roughly 13.4 million of them. Multiply through and the bottom two deciles lose $21.44 billion a year. The top decile gains $182.51 billion.</p>
+
+  <p>Eight and a half to one.</p>
+
+  <h2>Where the theory breaks</h2>
+
+  <p>Now run the theory's own machinery on those numbers, and watch it fail.</p>
+
+  <p>The Toilet Paper Theory leans on a figure economists call the marginal propensity to consume. Give a dollar to a household in the bottom fifth and about 55 cents gets spent. Give the same dollar to the top fifth and about 12 cents does.</p>
+
+  <p>So apply it. The bottom two deciles lose $21.44 billion, of which $11.79 billion would have been spent. The top decile gains $182.51 billion, of which $21.90 billion gets spent.</p>
+
+  <p>Spending goes up. By about ten billion dollars.</p>
+
+  <p>The theory's sharpest claim was that moving money upward strangles demand for ordinary goods. On this law, by the theory's own arithmetic, it does not. The top receives so much more than the bottom loses that even its feeble spending rate wins.</p>
+
+  <p>Say that part out loud. The headline version of this argument does not survive contact with the numbers.</p>
+
+  <p>What survives is narrower, and I think worse. Total spending rises. Its composition inverts. The $11.79 billion leaving the bottom was going to food, soap, gas and rent. The $21.90 billion arriving at the top goes to services and nicer versions of things. And $160.61 billion of it is not spent at all. It goes looking for assets.</p>
+
+  <p>The shelves stay full. The carts get emptier. Both at once, and for the same reason.</p>
+
+  <h2>The number that settles it</h2>
+
+  <p>There is a version of this argument that says the rich got richer by taking it from the poor. The arithmetic does not support that, and it is worth seeing how badly.</p>
+
+  <p>On 30 September 2026 the wealthiest 0.1 percent of American households held $23.96 trillion between them, by the Federal Reserve's own distributional accounts. A year earlier they held $21.40 trillion.</p>
+
+  <p>They gained $2,567 billion in twelve months.</p>
+
+  <p>The food assistance withdrawn over those same twelve months is worth $12.13 billion a year.</p>
+
+  <p>Two hundred and twelve to one.</p>
+
+  <p>You cannot explain the second number with the first. The groceries were not eaten by the rich. Most of that $2.5 trillion is not money that came from anywhere; it is the revaluation of assets already owned. Nobody's food budget was carried upstairs.</p>
+
+  <p>So the answer to the obvious question is no. And then it is yes, in a form that is much harder to argue with.</p>
+
+  <h2>What the cut paid for</h2>
+
+  <p>This is the part that took longest to see.</p>
+
+  <p>The $12 billion did not fund the tax cut.</p>
+
+  <p>Add up that decile table and the law hands American households $288 billion a year more than it takes from them. It is a net giveaway. The Congressional Budget Office scored the whole thing at $3.4 trillion added to deficits over ten years, before counting interest.</p>
+
+  <p>A government willing to borrow $3.4 trillion removed $12 billion of groceries from five and a half million people.</p>
+
+  <p class="pull">The money was never the constraint. The same bill proves it, by borrowing freely at the other end.</p>
+
+  <p>That is the finding. Not that the poor paid for the rich. That the poor were charged, and the charge funded nothing.</p>
+
+  <p>A cut made under a binding budget constraint is a hard choice, and hard choices can be defended. This was not one. The constraint was absent and the cut happened anyway, which makes it a preference rather than an arithmetic.</p>
+
+  <h2>Every instrument went up</h2>
+
+  <p>The Toilet Paper Theory made a second claim, about measurement. This is where it holds up best.</p>
+
+  <p>Look at what the aggregates did while five and a half million people lost their food assistance.</p>
+
+  <p>Total federal payments for individuals went from $4.84 trillion to $5.16 trillion, in the government's own budget tables. Up.</p>
+
+  <p>Means tested programs inside that total went from $1,224 billion to $1,294 billion. Up.</p>
+
+  <p>Medicaid went from $668 billion to $715 billion. Up.</p>
+
+  <p>Household resources across all ten deciles: $288 billion a year better off. Up.</p>
+
+  <p>Consumer spending, by the calculation two sections ago, about ten billion higher. Up.</p>
+
+  <p>Every one of them. There is no national average on which this episode appears.</p>
+
+  <p>And the one measurement that would have shown it was switched off. On 20 September 2025 the Department of Agriculture announced it would stop publishing the Household Food Security Report. The press release is still on the agency's own site. It calls the study "redundant, costly, politicized, and extraneous" and says it does "nothing more than fear monger."</p>
+
+  <p>The last edition covers 2024. There is no national figure for 2025. There will not be one for 2026.</p>
+
+  <p>That announcement came ten days before the start of a year in which the headcount fell five times faster than in the year before it.</p>
+
+  <h2>When this is the right policy</h2>
+
+  <p>There is a case for what was done, and it is not a stupid one.</p>
+
+  <p>Work requirements are an argument about the first term in that equation. The claim is simple. A good share of the five and a half million can work and will, once the alternative closes. They end up with more than $187.81 a month. If that happens the rolls fall and nobody is worse off. The program shrank because the need shrank.</p>
+
+  <p>That is not a fantasy. It is what happened in 2024, when emergency allotments ended into a labor market that absorbed the people leaving.</p>
+
+  <p>It is also exactly what the discontinued survey measured.</p>
+
+  <p>Two stories fit the same falling line. In one, people found work. In the other, people lost coverage and ate less. The rolls look identical either way, which is why the rolls were never the instrument. The instrument was the survey, and the survey is gone.</p>
+
+  <h2>What would prove this wrong</h2>
+
+  <div class="statgrid">
+    <div><p class="sv">5,596,372</p><p class="sl">People who stopped receiving food assistance between September 2025 and September 2026. The benefit per person rose 97 cents over the same year.</p></div>
+    <div><p class="sv">0.5%</p><p class="sl">Error when the Toilet Paper Theory's equation is used to predict September 2026. New headcount times last year's amount, nothing else.</p></div>
+    <div><p class="sv">8.5 to 1</p><p class="sl">Dollars the 2025 law gives the top decile each year against dollars it takes from the bottom two. $182.51bn against $21.44bn.</p></div>
+    <div><p class="sv">212 to 1</p><p class="sl">One year of wealth gain by the top 0.1% against the annual value of the food assistance withdrawn. $2,567bn against $12.13bn.</p></div>
+  </div>
+
+  <div class="ledger-wrap">
+  <table class="ledger">
+    <thead><tr><th>Claim</th><th>Measured by</th><th>Falsified if</th><th>Horizon</th></tr></thead>
+    <tbody>
+      <tr><td class="k">The headcount is the variable, not the amount</td><td class="r">Monthly SNAP cost split into its headcount term and its benefit term.</td><td class="r">A future decline is driven mostly by the benefit per person while the headcount holds.</td><td class="r">each month</td></tr>
+      <tr><td class="k">The people who left are not better off</td><td class="r">Employment and earnings of those who exited, or any revived national food security measure.</td><td class="r">Their employment rises enough to cover $187.81 a month, or hardship measures stay flat.</td><td class="r">by 2029</td></tr>
+      <tr><td class="k">The cut was not forced by a budget constraint</td><td class="r">Whether the same legislative vehicle increased deficits while cutting the program.</td><td class="r">A future cut arrives inside a bill that reduces the deficit on net.</td><td class="r">next reconciliation</td></tr>
+      <tr><td class="k">Money moving upward buys assets, not goods</td><td class="r">Units sold by everyday household brands against asset prices, while income concentrates.</td><td class="r">Unit volumes rise with national income even as the top decile's share grows.</td><td class="r">by 2031</td></tr>
+      <tr><td class="k">National aggregates will keep missing it</td><td class="r">Any headline measure of transfers or consumption, against the program headcount.</td><td class="r">An aggregate turns down at the same time the headcount does.</td><td class="r">next breach</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p>The treatise on this site says a shortage of money can disguise itself as a shortage of things. The Toilet Paper Theory added that the disguise works on people too. The order in which money leaves runs across a crowd, not only across a shelf.</p>
+
+  <p>This adds the third part, and it is the one I did not expect.</p>
+
+  <p>The money was there. The same bill borrowed $3.4 trillion without apparent difficulty. Food was not scarce either. The cost of feeding one person for a month rose ninety seven cents across the whole year. That is what an unstressed grocery bill looks like.</p>
+
+  <p>Nothing ran out. The headcount changed.</p>
+
+  <p>Nobody got less. That is the sentence a spreadsheet would write about 2026, and every word of it is true.</p>
+
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="inner">
+    <p class="tagline">Scarcinality: a theory of which shortage is real.</p>
+    <p>Built on Fisher, Keynes, and Minsky. Dispatches are conditional readings, not forecasts.</p>
+    <p class="follow"><a class="fb-follow" href="https://www.facebook.com/share/18FwXSExnf/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.891.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.45 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>Follow on Facebook</a></p>
+  </div>
+</footer>
+
+<script src="/assets/actions.js" defer></script>
+<script src="/assets/cci-badge.js" defer></script>
+</body>
+</html>
